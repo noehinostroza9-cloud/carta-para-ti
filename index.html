@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Ti, Mi Amor — Carta y Poema</title>
-  <meta name="description" content="Una carta de amor y un poema especial preparados con todo mi cariño." />
+  <title>Para Lizeth — Carta y Poema de Navidad</title>
+  <meta name="description" content="Una carta de amor, un poema y un deseo especial de Feliz Navidad para Lizeth." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -622,9 +622,114 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Refined music pill with subtle animated bars */
+    .music-pill {
+      height: 34px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(195, 154, 93, 0.42);
+      background: rgba(255, 252, 248, 0.88);
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .music-pill:hover {
+      background: #fff;
+      border-color: var(--gold);
+    }
+
+    .music-pill.is-playing {
+      background: var(--wine);
+      color: #fffaf6;
+      border-color: var(--wine);
+      box-shadow: 0 4px 14px rgba(110, 31, 48, 0.24);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 12px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      opacity: 0.85;
+      transition: height 0.2s ease;
+    }
+
+    .eq-bars i:nth-child(2) { height: 8px; }
+    .eq-bars i:nth-child(3) { height: 5px; }
+
+    .music-pill.is-playing .eq-bars i {
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    .music-pill.is-playing .eq-bars i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .music-pill.is-playing .eq-bars i:nth-child(3) {
+      animation-delay: 0.42s;
+    }
+
+    @keyframes eqPulse {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    /* Heirloom Christmas dedication note */
+    .christmas-note {
+      position: relative;
+      margin: 2.15rem auto 0;
+      max-width: 560px;
+      padding: 1.55rem 1.65rem 1.45rem;
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at top center, rgba(255, 250, 238, 0.95), rgba(247, 234, 224, 0.88));
+      border: 1px solid rgba(195, 154, 93, 0.58);
+      box-shadow:
+        0 12px 28px rgba(96, 42, 40, 0.08),
+        inset 0 0 0 4px rgba(255, 253, 249, 0.65),
+        inset 0 0 0 5px rgba(195, 154, 93, 0.22);
+      text-align: center;
+    }
+
+    .christmas-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a67c3c;
+      margin-bottom: 0.6rem;
+    }
+
+    .christmas-note p {
+      font-style: italic;
+      font-size: clamp(0.98rem, 2.2vw, 1.07rem);
+      line-height: 1.82;
+      color: var(--wine-dark);
+      text-wrap: pretty;
+    }
+
     /* Warm interactive response button */
     .love-action-wrap {
-      margin-top: 2.25rem;
+      margin-top: 2.15rem;
       text-align: center;
     }
 
@@ -1031,7 +1136,7 @@
     <div class="envelope-stage">
       <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta de amor">
         <div class="env-letter-peek">
-          <span>Mi amor</span>
+          <span>Para Lizeth</span>
           <small>Ábreme despacio</small>
         </div>
         <div class="env-pocket"></div>
@@ -1072,7 +1177,7 @@
       </div>
     </div>
 
-    <p class="intro-recipient">Para <strong id="display-intro-to">el amor de mi vida</strong></p>
+    <p class="intro-recipient">Para <strong id="display-intro-to">Lizeth</strong></p>
     <p class="intro-hint">Toca el sello para abrir</p>
   </main>
 
@@ -1085,12 +1190,9 @@
         <button class="tab-btn" type="button" data-tab="reasons">6 Razones</button>
       </nav>
       <div class="topbar-actions">
-        <button class="icon-btn" id="music-btn" type="button" title="Melodía romántica" aria-label="Reproducir o pausar melodía">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"/>
-            <circle cx="6" cy="18" r="3"/>
-            <circle cx="18" cy="16" r="3"/>
-          </svg>
+        <button class="music-pill" id="music-btn" type="button" title="Balada romántica de piano y violín" aria-label="Reproducir o pausar balada de piano y violín">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="music-label">Piano y violín</span>
         </button>
         <button class="icon-btn" id="replay-btn" type="button" title="Volver a ver el sobre" aria-label="Volver al sobre">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1145,7 +1247,7 @@
       <!-- TAB 1: CARTA -->
       <div class="panel is-active" id="panel-letter">
         <div class="letter-header">
-          <p class="letter-date" id="display-date">Hoy, y cada día contigo</p>
+          <p class="letter-date" id="display-date">Nochebuena · 24 de diciembre</p>
           <h2 class="letter-title" id="display-title">Eres mi lugar favorito</h2>
           <div class="divider" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#6e1f30">
@@ -1154,14 +1256,27 @@
           </div>
         </div>
 
-        <p class="letter-salutation" id="display-salutation">Mi amor,</p>
+        <p class="letter-salutation" id="display-salutation">Mi querida Lizeth,</p>
 
         <div class="letter-body" id="display-letter-body"></div>
 
         <div class="signature-block">
           <p class="signature-label">Con todo mi amor,</p>
-          <p class="signature-name" id="display-from">Siempre tuyo</p>
+          <p class="signature-name" id="display-from">Siempre a tu lado</p>
         </div>
+
+        <aside class="christmas-note" aria-label="Mensaje de Navidad para Lizeth">
+          <div class="christmas-kicker">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#c39a5d" aria-hidden="true">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+            </svg>
+            <span id="display-christmas-kicker">Feliz Navidad, Lizeth</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#c39a5d" aria-hidden="true">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+            </svg>
+          </div>
+          <p id="display-christmas-note"></p>
+        </aside>
 
         <div class="days-counter" id="days-counter"></div>
 
@@ -1214,7 +1329,7 @@
     </article>
 
     <footer class="footer-note">
-      <span>Hecho con cariño solo para ti</span>
+      <span>Hecho con cariño solo para Lizeth</span>
       <span>•</span>
       <button class="subtle-edit-link" id="open-edit-btn" type="button">Personalizar</button>
     </footer>
@@ -1231,18 +1346,18 @@
       <div class="field-row">
         <div class="field">
           <label for="inp-to">Para (su nombre)</label>
-          <input id="inp-to" type="text" placeholder="Ej. Camila" />
+          <input id="inp-to" type="text" placeholder="Ej. Lizeth" />
         </div>
         <div class="field">
           <label for="inp-from">De (tu nombre)</label>
-          <input id="inp-from" type="text" placeholder="Ej. Mateo" />
+          <input id="inp-from" type="text" placeholder="Ej. Siempre a tu lado" />
         </div>
       </div>
 
       <div class="field-row">
         <div class="field">
           <label for="inp-date">Encabezado / Fecha</label>
-          <input id="inp-date" type="text" placeholder="Ej. 24 de diciembre" />
+          <input id="inp-date" type="text" placeholder="Ej. Nochebuena · 24 de diciembre" />
         </div>
         <div class="field">
           <label for="inp-start">Inicio de su historia (opcional)</label>
@@ -1258,6 +1373,11 @@
       <div class="field">
         <label for="inp-letter">Texto de la carta (separa párrafos con una línea en blanco)</label>
         <textarea id="inp-letter"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="inp-christmas">Frase especial de Navidad (al final)</label>
+        <textarea id="inp-christmas"></textarea>
       </div>
 
       <div class="field">
@@ -1280,18 +1400,19 @@
 
   <script>
     const DEFAULT_DATA = {
-      to: "el amor de mi vida",
-      salutation: "Mi amor,",
-      from: "Siempre tuyo",
-      dateLabel: "Hoy, y cada día contigo",
+      to: "Lizeth",
+      salutation: "Mi querida Lizeth,",
+      from: "Siempre a tu lado",
+      dateLabel: "Nochebuena · 24 de diciembre",
       startDate: "",
       title: "Eres mi lugar favorito",
       letter: [
-        "Si pudiera detener el reloj en un solo momento, elegiría cualquiera en el que te tengo cerca y me sonríes sin darte cuenta. Hay personas que llegan a la vida como un suspiro bonito, y luego estás tú, que llegaste para darle calma a mis días y sentido a mis silencios.",
+        "Si pudiera detener el reloj en un solo momento, elegiría cualquiera en el que te tengo cerca y me sonríes sin darte cuenta. Hay personas que llegan a la vida como un suspiro bonito, y luego estás tú, Lizeth, que llegaste para darle calma a mis días y sentido a mis silencios.",
         "Me encanta cómo haces que lo simple se vuelva inolvidable: una conversación larga, una mirada cómplice, la forma en la que te ríes cuando algo te emociona de verdad. A tu lado aprendí que querer bonito no es buscar la perfección, sino elegir cuidar cada detalle, todos los días.",
-        "Quiero que nunca olvides lo mucho que vales y lo inmensamente afortunado que me siento de caminar contigo. Gracias por tu ternura, por tu luz, por tu paciencia y por ser exactamente tú.",
+        "Quiero que nunca olvides lo mucho que vales y la suerte inmensa que siento de caminar contigo. Gracias por tu ternura, por tu luz, por tu paciencia y por ser exactamente tú.",
         "No sé qué nos traerán los próximos años, pero sí tengo una certeza muy clara en el pecho: quiero descubrirlos de tu mano, celebrando tus sueños como míos y recordándote siempre cuánto te amo."
       ].join("\n\n"),
+      christmasNote: "Feliz Navidad, mi Lizeth hermosa. Nunca dejes de creer en lo bonita que eres —por dentro y por fuera—, porque iluminas todo a tu paso. No tienes idea de lo orgullosa que estoy de ti y de todo lo que logras cada día. Pase lo que pase, hoy y siempre, estaré aquí para ti.",
       poemTitle: "En el silencio de tus ojos",
       poem: [
         "No hace falta pedirle una estrella al cielo\nni escribir promesas sobre el viento frío,\nme basta con mirarte en el desvelo\ny saber que tu corazón late junto al mío.",
@@ -1305,11 +1426,11 @@
         "Tu forma tan bonita de cuidar a quienes quieres, siempre con el corazón sincero.",
         "Cómo nos entendemos con solo una mirada, sin necesidad de explicar nada.",
         "Que contigo los planes pequeños se convierten en mis recuerdos favoritos.",
-        "Porque me haces querer ser una mejor persona, simplemente por estar en mi vida."
+        "Porque me inspiras a dar siempre lo mejor de mí, simplemente por estar en mi vida."
       ]
     };
 
-    const STORAGE_KEY = "carta_romantica_data_v1";
+    const STORAGE_KEY = "carta_romantica_lizeth_v2";
     let state = loadState();
 
     function loadState() {
@@ -1335,14 +1456,15 @@
     }
 
     function renderContent() {
-      document.getElementById("display-intro-to").textContent = state.to || "ti";
+      const recipient = state.to || "Lizeth";
+      document.getElementById("display-intro-to").textContent = recipient;
       document.getElementById("display-date").textContent = state.dateLabel || "";
       document.getElementById("display-title").textContent = state.title || "";
       document.getElementById("display-salutation").textContent =
-        state.to && state.to !== "el amor de mi vida"
-          ? `${state.to},`
-          : state.salutation;
+        recipient === "Lizeth" ? state.salutation : `Mi querida ${recipient},`;
       document.getElementById("display-from").textContent = state.from || "";
+      document.getElementById("display-christmas-kicker").textContent = `Feliz Navidad, ${recipient}`;
+      document.getElementById("display-christmas-note").textContent = state.christmasNote || DEFAULT_DATA.christmasNote;
 
       const letterContainer = document.getElementById("display-letter-body");
       const paragraphs = (state.letter || "")
@@ -1459,6 +1581,9 @@
       if (opened) return;
       opened = true;
       envelope.classList.add("is-open");
+      if (!musicStartedByUser && !isPlaying) {
+        try { startMusic(); } catch (e) {}
+      }
       setTimeout(() => {
         introScreen.classList.add("is-leaving");
       }, 880);
@@ -1521,10 +1646,10 @@
 
     // Hug button whisper
     const whispers = [
-      "Gracias por existir y por dejarme quererte.",
-      "Prometo seguir cuidando tu sonrisa cada día.",
-      "Si estás leyendo esto, ya tienes un abrazo pendiente hoy.",
-      "Te quiero más de lo que cabría en mil cartas."
+      "Feliz Navidad, Lizeth. Gracias por existir y por dejarme quererte.",
+      "Estoy muy orgullosa de ti, mi niña bonita.",
+      "Si estás leyendo esto, ya tienes un abrazo enorme pendiente hoy.",
+      "Pase lo que pase, siempre estaré aquí para ti."
     ];
     let whisperIdx = 0;
     document.getElementById("hug-btn").addEventListener("click", function () {
@@ -1538,48 +1663,314 @@
       }, 160);
     });
 
-    // Gentle Web Audio music-box lullaby (no external audio files!)
+    // ================= 90s ROMANTIC PIANO & VIOLIN BALLAD ENGINE =================
+    // Síntesis cálida estilo balada de los 90 en Fa mayor (sin archivos externos).
     let audioCtx = null;
-    let musicInterval = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let noiseBuffer = null;
+    let barTimer = null;
+    let barIndex = 0;
     let isPlaying = false;
-    const melody = [
-      523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
-      440.00, 523.25, 659.25, 523.25, // A4 C5 E5 C5
-      349.23, 440.00, 523.25, 659.25, // F4 A4 C5 E5
-      392.00, 493.88, 587.33, 493.88  // G4 B4 D5 B4
-    ];
-    let noteStep = 0;
+    let musicStartedByUser = false;
 
-    function playNote(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.55);
+    const NOTE = {
+      A1: 55.00, Bb1: 58.27,
+      C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, Bb2: 116.54,
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33
+    };
+
+    const BEAT = 60 / 64; // ~64 BPM, tempo lento y emotivo de balada 90s
+    const BAR_DUR = BEAT * 4;
+
+    // Progresión clásica de balada de los 90 (Fmaj7 - C/E - Dm7 - Am/C - Bbmaj7 - F/A - Gm7 - C7)
+    const BALLAD_BARS = [
+      // Parte A: Piano íntimo con colchón suave de cuerdas
+      { arp: ["F2","C3","A3","C4","E4","C4","A3","C4"], pad: ["F3","A3","C4","E4"], mel: [["A4",0,2.5],["G4",2.5,1.4]], violin: false },
+      { arp: ["E2","C3","G3","C4","E4","C4","G3","C4"], pad: ["E3","G3","C4","E4"], mel: [["G4",0,2.0],["F4",2.0,1.0],["E4",3.0,0.9]], violin: false },
+      { arp: ["D2","A2","F3","A3","C4","A3","F3","A3"], pad: ["D3","F3","A3","C4"], mel: [["F4",0,2.2],["A4",2.2,1.6]], violin: false },
+      { arp: ["C2","A2","E3","A3","C4","A3","E3","A3"], pad: ["C3","E3","A3","C4"], mel: [["E4",0,1.8],["G4",1.8,0.8],["A4",2.6,1.3]], violin: false },
+      { arp: ["Bb1","F2","D3","F3","A3","F3","D3","F3"], pad: ["Bb2","D3","F3","A3"], mel: [["D5",0,1.9],["C5",2.0,1.0],["Bb4",3.0,0.9]], violin: false },
+      { arp: ["A1","F2","C3","F3","A3","F3","C3","F3"], pad: ["A2","C3","F3","A3"], mel: [["C5",0,2.2],["A4",2.2,1.6]], violin: false },
+      { arp: ["G2","D3","Bb3","D4","F4","D4","Bb3","D4"], pad: ["G3","Bb3","D4","F4"], mel: [["Bb4",0,1.6],["A4",1.6,1.0],["G4",2.6,1.3]], violin: false },
+      { arp: ["C2","G2","Bb2","E3","G3","E3","C3","G3"], pad: ["C3","E3","G3","Bb3"], mel: [["G4",0,1.2],["F4",1.2,0.8],["E4",2.0,1.9]], violin: false },
+
+      // Parte B: Entra el violín solista cantabile con vibrato sobre el piano
+      { arp: ["F2","C3","A3","C4","F4","C4","A3","C4"], pad: ["F3","A3","C4","E4"], mel: [["C5",0,1.6],["D5",1.6,0.9],["E5",2.5,1.4]], violin: true },
+      { arp: ["E2","C3","G3","C4","E4","C4","G3","C4"], pad: ["E3","G3","C4","E4"], mel: [["E5",0,1.4],["D5",1.4,0.8],["C5",2.2,1.7]], violin: true },
+      { arp: ["D2","A2","F3","A3","D4","A3","F3","A3"], pad: ["D3","F3","A3","C4"], mel: [["F5",0,1.9],["E5",1.9,0.7],["D5",2.6,1.3]], violin: true },
+      { arp: ["C2","A2","E3","A3","C4","A3","E3","A3"], pad: ["C3","E3","A3","C4"], mel: [["C5",0,2.0],["A4",2.0,0.9],["C5",2.9,1.0]], violin: true },
+      { arp: ["Bb1","F2","D3","F3","Bb3","F3","D3","F3"], pad: ["Bb2","D3","F3","A3"], mel: [["D5",0,1.8],["C5",1.8,0.8],["Bb4",2.6,1.3]], violin: true },
+      { arp: ["A1","F2","C3","F3","A3","F3","C3","F3"], pad: ["A2","C3","F3","A3"], mel: [["A4",0,1.4],["Bb4",1.4,0.7],["C5",2.1,1.8]], violin: true },
+      { arp: ["G2","D3","Bb3","D4","F4","D4","Bb3","D4"], pad: ["G3","Bb3","D4","F4"], mel: [["Bb4",0,1.5],["A4",1.5,0.8],["G4",2.3,1.6]], violin: true },
+      { arp: ["C2","G2","Bb2","E3","G3","Bb3","E4","G3"], pad: ["C3","E3","G3","Bb3"], mel: [["A4",0,1.0],["G4",1.0,1.2],["E4",2.2,1.8]], violin: true }
+    ];
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+
+      const compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -18;
+      compressor.ratio.value = 3;
+      compressor.attack.value = 0.02;
+      compressor.release.value = 0.25;
+
+      // Reverberación cálida de sala de conciertos (estéreo 2.7s)
+      const irLen = Math.floor(audioCtx.sampleRate * 2.7);
+      const irBuf = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = irBuf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < irLen; i++) {
+          const decay = Math.pow(1 - i / irLen, 2.35);
+          const white = Math.random() * 2 - 1;
+          lp = lp * 0.72 + white * 0.28; // cola aterciopelada, sin brillo metálico
+          data[i] = lp * decay;
+        }
+      }
+      reverbNode = audioCtx.createConvolver();
+      reverbNode.buffer = irBuf;
+
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 0.62;
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.44;
+
+      masterGain.connect(dryGain);
+      masterGain.connect(reverbNode);
+      reverbNode.connect(wetGain);
+      dryGain.connect(compressor);
+      wetGain.connect(compressor);
+      compressor.connect(audioCtx.destination);
+
+      // Ruido corto para el leve golpe de macillo del piano
+      const nLen = Math.floor(audioCtx.sampleRate * 0.022);
+      noiseBuffer = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+      const nd = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < nLen; i++) {
+        nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
+      }
     }
 
-    document.getElementById("music-btn").addEventListener("click", function () {
+    function playPiano(freq, startTime, dur, velocity) {
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(Math.min(3400, freq * 6.5), startTime);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 2.1), startTime + Math.min(dur, 1.8));
+      filter.Q.value = 0.6;
+
+      const env = audioCtx.createGain();
+      const peak = 0.14 * velocity;
+      env.gain.setValueAtTime(0.0001, startTime);
+      env.gain.linearRampToValueAtTime(peak, startTime + 0.014);
+      env.gain.exponentialRampToValueAtTime(peak * 0.36, startTime + 0.28);
+      env.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.45);
+
+      const o1 = audioCtx.createOscillator();
+      o1.type = "triangle";
+      o1.frequency.setValueAtTime(freq, startTime);
+
+      const o2 = audioCtx.createOscillator();
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(freq * 2, startTime);
+      o2.detune.value = 1.6;
+      const g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.28, startTime);
+      g2.gain.exponentialRampToValueAtTime(0.02, startTime + dur * 0.7);
+
+      const o3 = audioCtx.createOscillator();
+      o3.type = "sine";
+      o3.frequency.setValueAtTime(freq * 3, startTime);
+      o3.detune.value = -1.2;
+      const g3 = audioCtx.createGain();
+      g3.gain.setValueAtTime(0.09, startTime);
+      g3.gain.exponentialRampToValueAtTime(0.005, startTime + dur * 0.4);
+
+      // Golpe suave de macillo de fieltro
+      const hammer = audioCtx.createBufferSource();
+      hammer.buffer = noiseBuffer;
+      const hg = audioCtx.createGain();
+      hg.gain.setValueAtTime(0.022 * velocity, startTime);
+      hammer.connect(hg);
+      hg.connect(filter);
+
+      o1.connect(filter);
+      o2.connect(g2); g2.connect(filter);
+      o3.connect(g3); g3.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      o1.start(startTime); o2.start(startTime); o3.start(startTime); hammer.start(startTime);
+      const stopAt = startTime + dur + 0.55;
+      o1.stop(stopAt); o2.stop(stopAt); o3.stop(stopAt);
+    }
+
+    function playStringPad(freqs, startTime, dur) {
+      const padFilter = audioCtx.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.setValueAtTime(680, startTime);
+      padFilter.frequency.linearRampToValueAtTime(1020, startTime + dur * 0.42);
+      padFilter.frequency.linearRampToValueAtTime(600, startTime + dur);
+      padFilter.Q.value = 0.5;
+
+      const padEnv = audioCtx.createGain();
+      padEnv.gain.setValueAtTime(0.0001, startTime);
+      padEnv.gain.linearRampToValueAtTime(0.052, startTime + 1.05);
+      padEnv.gain.setValueAtTime(0.048, startTime + Math.max(1.1, dur - 1.1));
+      padEnv.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.6);
+
+      padFilter.connect(padEnv);
+      padEnv.connect(masterGain);
+
+      freqs.forEach(f => {
+        [-5, 5].forEach(det => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(f, startTime);
+          osc.detune.value = det;
+          const g = audioCtx.createGain();
+          g.gain.value = 1 / (freqs.length * 2.1);
+          osc.connect(g);
+          g.connect(padFilter);
+          osc.start(startTime);
+          osc.stop(startTime + dur + 0.65);
+        });
+      });
+    }
+
+    function playViolinNote(freq, startTime, dur) {
+      const vFilter = audioCtx.createBiquadFilter();
+      vFilter.type = "lowpass";
+      vFilter.frequency.setValueAtTime(1180, startTime);
+      vFilter.frequency.linearRampToValueAtTime(1650, startTime + dur * 0.35);
+      vFilter.frequency.linearRampToValueAtTime(1080, startTime + dur);
+      vFilter.Q.value = 1.4;
+
+      const vEnv = audioCtx.createGain();
+      vEnv.gain.setValueAtTime(0.0001, startTime);
+      vEnv.gain.linearRampToValueAtTime(0.115, startTime + 0.24);
+      vEnv.gain.setValueAtTime(0.095, startTime + Math.max(0.28, dur - 0.32));
+      vEnv.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.35);
+
+      const s1 = audioCtx.createOscillator();
+      s1.type = "sawtooth";
+      s1.frequency.setValueAtTime(freq, startTime);
+      s1.detune.value = -2.2;
+
+      const s2 = audioCtx.createOscillator();
+      s2.type = "triangle";
+      s2.frequency.setValueAtTime(freq, startTime);
+      s2.detune.value = 2.0;
+
+      // Vibrato expresivo con entrada suave, como un violín real
+      const lfo = audioCtx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.value = 5.3;
+      const lfoDepth = audioCtx.createGain();
+      lfoDepth.gain.setValueAtTime(0.001, startTime);
+      lfoDepth.gain.linearRampToValueAtTime(freq * 0.0075, startTime + Math.min(0.45, dur * 0.55));
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(s1.frequency);
+      lfoDepth.connect(s2.frequency);
+
+      s1.connect(vFilter);
+      s2.connect(vFilter);
+      vFilter.connect(vEnv);
+      vEnv.connect(masterGain);
+
+      s1.start(startTime); s2.start(startTime); lfo.start(startTime);
+      const stopAt = startTime + dur + 0.42;
+      s1.stop(stopAt); s2.stop(stopAt); lfo.stop(stopAt);
+    }
+
+    function scheduleBalladBar(barStartTime) {
+      const bar = BALLAD_BARS[barIndex % BALLAD_BARS.length];
+      barIndex++;
+
+      // Colchón suave de cuerdas en toda la balada
+      playStringPad(bar.pad.map(k => NOTE[k]), barStartTime, BAR_DUR);
+
+      // Arpegio expresivo de piano en corcheas
+      const step = BAR_DUR / bar.arp.length;
+      bar.arp.forEach((nKey, i) => {
+        const vel = i === 0 ? 0.92 : (i === 4 ? 0.72 : 0.48 + (i % 2 === 0 ? 0.08 : 0));
+        const dur = i === 0 ? BAR_DUR * 0.95 : BEAT * 1.9;
+        playPiano(NOTE[nKey], barStartTime + i * step, dur, vel);
+      });
+
+      // Melodía principal: piano dulce en parte A, violín solista cantabile en parte B
+      bar.mel.forEach(([nKey, offsetBeat, lenBeats]) => {
+        const t = barStartTime + offsetBeat * BEAT;
+        const d = lenBeats * BEAT;
+        if (bar.violin) {
+          playViolinNote(NOTE[nKey], t, d);
+          // Doblado suave en piano una octava debajo/igual para calidez 90s
+          playPiano(NOTE[nKey], t, d * 1.15, 0.34);
+        } else {
+          playPiano(NOTE[nKey], t, d * 1.25, 0.78);
+        }
+      });
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById("music-btn");
+      const lbl = document.getElementById("music-label");
+      btn.classList.toggle("is-playing", isPlaying);
+      lbl.textContent = isPlaying ? "Sonando · Pausar" : "Piano y violín";
+    }
+
+    function startMusic() {
+      initAudioEngine();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      isPlaying = true;
+      updateMusicUI();
+
+      const now = audioCtx.currentTime + 0.06;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(0.72, now + 0.9);
+
+      let nextBarTime = now;
+      scheduleBalladBar(nextBarTime);
+      nextBarTime += BAR_DUR;
+
+      clearInterval(barTimer);
+      barTimer = setInterval(() => {
+        if (!isPlaying || !audioCtx) return;
+        const lookAhead = audioCtx.currentTime + 0.8;
+        while (nextBarTime < lookAhead) {
+          scheduleBalladBar(nextBarTime);
+          nextBarTime += BAR_DUR;
+        }
+      }, 280);
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearInterval(barTimer);
+      barTimer = null;
+      updateMusicUI();
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+      }
+    }
+
+    document.getElementById("music-btn").addEventListener("click", () => {
+      musicStartedByUser = true;
       if (!isPlaying) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        isPlaying = true;
-        this.classList.add("is-playing");
-        playNote(melody[noteStep++ % melody.length]);
-        musicInterval = setInterval(() => {
-          playNote(melody[noteStep++ % melody.length]);
-        }, 580);
+        startMusic();
       } else {
-        isPlaying = false;
-        this.classList.remove("is-playing");
-        clearInterval(musicInterval);
+        stopMusic();
       }
     });
 
@@ -1592,6 +1983,7 @@
       document.getElementById("inp-start").value = state.startDate || "";
       document.getElementById("inp-title").value = state.title || "";
       document.getElementById("inp-letter").value = state.letter || "";
+      document.getElementById("inp-christmas").value = state.christmasNote || "";
       document.getElementById("inp-poem-title").value = state.poemTitle || "";
       document.getElementById("inp-poem").value = state.poem || "";
       modal.classList.add("is-open");
@@ -1608,6 +2000,7 @@
       state.startDate = document.getElementById("inp-start").value;
       state.title = document.getElementById("inp-title").value.trim() || DEFAULT_DATA.title;
       state.letter = document.getElementById("inp-letter").value.trim() || DEFAULT_DATA.letter;
+      state.christmasNote = document.getElementById("inp-christmas").value.trim() || DEFAULT_DATA.christmasNote;
       state.poemTitle = document.getElementById("inp-poem-title").value.trim() || DEFAULT_DATA.poemTitle;
       state.poem = document.getElementById("inp-poem").value.trim() || DEFAULT_DATA.poem;
       saveState();
