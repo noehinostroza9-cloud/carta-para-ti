@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Lizeth — Carta y Poema de Navidad</title>
-  <meta name="description" content="Una carta de amor, un poema y un deseo especial de Feliz Navidad para Lizeth." />
+  <title>Para Lizeth — Feliz Navidad</title>
+  <meta name="description" content="Un pequeño detalle interactivo de Navidad hecho especialmente para Lizeth." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -13,10 +13,9 @@
       --paper: #fbf6f1;
       --paper-deep: #f4ebe2;
       --blush: #f6e7e3;
-      --blush-strong: #ebd2cc;
       --wine: #6e1f30;
       --wine-dark: #4f1421;
-      --wine-soft: rgba(110, 31, 48, 0.08);
+      --wine-soft: rgba(110, 31, 48, 0.075);
       --rose: #b86b77;
       --gold: #c39a5d;
       --gold-soft: rgba(195, 154, 93, 0.35);
@@ -25,7 +24,7 @@
       --serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
       --script: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', Georgia, serif;
       --shadow-soft: 0 24px 60px rgba(74, 28, 38, 0.12), 0 4px 16px rgba(74, 28, 38, 0.06);
-      --shadow-card: 0 10px 30px rgba(74, 28, 38, 0.08);
+      --shadow-card: 0 10px 28px rgba(74, 28, 38, 0.08);
     }
 
     *, *::before, *::after {
@@ -34,9 +33,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--serif);
@@ -53,13 +50,12 @@
       position: relative;
     }
 
-    /* Subtle cotton paper grain */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.34;
       z-index: 0;
       background-image:
         radial-gradient(rgba(110, 31, 48, 0.03) 0.7px, transparent 0.7px),
@@ -68,7 +64,6 @@
       background-position: 0 0, 13px 13px;
     }
 
-    /* Floating petals canvas */
     #petals-layer {
       position: fixed;
       inset: 0;
@@ -86,16 +81,10 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      10% { opacity: 0.72; }
-      85% { opacity: 0.65; }
-      100% {
-        transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(var(--spin, 320deg));
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      85% { opacity: 0.62; }
+      100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(var(--spin, 320deg)); opacity: 0; }
     }
 
     /* ================= INTRO / ENVELOPE ================= */
@@ -109,7 +98,7 @@
       justify-content: center;
       padding: 2rem 1.25rem;
       text-align: center;
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      transition: opacity 0.85s ease, transform 0.85s ease;
     }
 
     #intro-screen.is-leaving {
@@ -118,30 +107,27 @@
       pointer-events: none;
     }
 
-    #intro-screen.is-hidden {
-      display: none;
-    }
+    #intro-screen.is-hidden { display: none; }
 
     .intro-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
+      font-size: 0.76rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--rose);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .intro-title {
       font-family: var(--script);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(2.15rem, 6vw, 3.4rem);
+      font-size: clamp(2.35rem, 6.5vw, 3.6rem);
       color: var(--wine);
       line-height: 1.15;
-      margin-bottom: 2.3rem;
+      margin-bottom: 2.2rem;
       text-shadow: 0 2px 12px rgba(110, 31, 48, 0.08);
     }
 
-    /* Tactile linen envelope */
     .envelope-stage {
       perspective: 1100px;
       width: min(360px, 88vw);
@@ -164,12 +150,9 @@
 
     .envelope:hover {
       transform: translateY(-4px);
-      box-shadow:
-        0 34px 65px rgba(70, 24, 34, 0.22),
-        0 10px 22px rgba(70, 24, 34, 0.1);
+      box-shadow: 0 34px 65px rgba(70, 24, 34, 0.22), 0 10px 22px rgba(70, 24, 34, 0.1);
     }
 
-    /* Inner paper card peek */
     .env-letter-peek {
       position: absolute;
       inset: 7% 6% 8%;
@@ -190,18 +173,17 @@
       font-family: var(--script);
       font-style: italic;
       color: var(--wine);
-      font-size: 1.5rem;
+      font-size: 1.65rem;
     }
 
     .env-letter-peek small {
-      margin-top: 0.25rem;
-      font-size: 0.7rem;
+      margin-top: 0.2rem;
+      font-size: 0.68rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
-    /* Side & bottom envelope folds */
     .env-pocket {
       position: absolute;
       inset: 0;
@@ -211,20 +193,12 @@
       pointer-events: none;
     }
 
-    .env-pocket::before,
-    .env-pocket::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-
-    /* Left + Right inner folds */
+    .env-pocket::before, .env-pocket::after { content: ""; position: absolute; inset: 0; }
     .env-pocket::before {
       background: linear-gradient(135deg, #efe0d2 0%, #e5d2c0 100%);
       clip-path: polygon(0 0, 50% 52%, 0 100%);
       border-right: 1px solid rgba(148, 108, 76, 0.14);
     }
-
     .env-pocket::after {
       background: linear-gradient(225deg, #efe0d2 0%, #e3ceba 100%);
       clip-path: polygon(100% 0, 50% 52%, 100% 100%);
@@ -241,20 +215,10 @@
       pointer-events: none;
     }
 
-    .env-bottom-line {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    /* Top flap */
     .env-flap {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
+      top: 0; left: 0;
+      width: 100%; height: 58%;
       transform-origin: top center;
       transform-style: preserve-3d;
       z-index: 5;
@@ -263,8 +227,7 @@
     }
 
     .env-flap-shape {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       background: linear-gradient(180deg, #f6ece2 0%, #e8d5c3 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       filter: drop-shadow(0 5px 8px rgba(70, 24, 34, 0.14));
@@ -280,15 +243,12 @@
       clip-path: polygon(4% 0, 96% 0, 50% 94%);
     }
 
-    /* Wax seal button */
     .wax-seal-btn {
       position: absolute;
-      top: 52%;
-      left: 50%;
+      top: 52%; left: 50%;
       transform: translate(-50%, -50%);
       z-index: 6;
-      width: 78px;
-      height: 78px;
+      width: 78px; height: 78px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -313,44 +273,27 @@
       100% { transform: scale(1.22); opacity: 0; }
     }
 
-    .wax-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.07);
-    }
-
-    .wax-seal-btn:active {
-      transform: translate(-50%, -50%) scale(0.96);
-    }
-
+    .wax-seal-btn:hover { transform: translate(-50%, -50%) scale(1.07); }
+    .wax-seal-btn:active { transform: translate(-50%, -50%) scale(0.96); }
     .envelope.is-open .wax-seal-btn {
       opacity: 0;
       transform: translate(-50%, -68%) scale(0.72) rotate(-14deg);
       pointer-events: none;
     }
-
-    .envelope.is-open .env-flap {
-      transform: rotateX(176deg);
-      z-index: 1;
-    }
-
-    .envelope.is-open .env-letter-peek {
-      transform: translateY(-48%);
-    }
+    .envelope.is-open .env-flap { transform: rotateX(176deg); z-index: 1; }
+    .envelope.is-open .env-letter-peek { transform: translateY(-48%); }
 
     .intro-recipient {
       margin-top: 2rem;
       font-style: italic;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--ink);
     }
-
-    .intro-recipient strong {
-      font-weight: 600;
-      color: var(--wine);
-    }
+    .intro-recipient strong { font-weight: 600; color: var(--wine); }
 
     .intro-hint {
       margin-top: 0.65rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -362,41 +305,34 @@
       50% { opacity: 1; }
     }
 
-    /* ================= MAIN KEEPSAKE VIEW ================= */
+    /* ================= MAIN VIEW ================= */
     #main-view {
       position: relative;
       z-index: 2;
-      max-width: 780px;
+      max-width: 790px;
       margin: 0 auto;
-      padding: 1.25rem 1rem 3.5rem;
+      padding: 1.15rem 0.9rem 3.5rem;
       display: none;
       opacity: 0;
       transform: translateY(20px);
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #main-view.is-visible {
-      display: block;
-    }
+    #main-view.is-visible { display: block; }
+    #main-view.is-entered { opacity: 1; transform: translateY(0); }
 
-    #main-view.is-entered {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Top delicate navigation bar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      padding: 0.55rem 0.85rem;
-      background: rgba(251, 246, 241, 0.78);
+      gap: 0.6rem;
+      margin-bottom: 1.35rem;
+      padding: 0.5rem 0.75rem;
+      background: rgba(251, 246, 241, 0.82);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(195, 154, 93, 0.28);
+      border: 1px solid rgba(195, 154, 93, 0.3);
       border-radius: 999px;
       box-shadow: 0 6px 24px rgba(74, 28, 38, 0.06);
     }
@@ -404,27 +340,28 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       font-family: var(--serif);
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
+      font-size: 0.86rem;
+      letter-spacing: 0.03em;
       color: var(--ink-muted);
       background: transparent;
       border: none;
-      padding: 0.45rem 0.95rem;
+      padding: 0.42rem 0.82rem;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--wine);
-      background: rgba(110, 31, 48, 0.06);
-    }
-
+    .tab-btn:hover { color: var(--wine); background: rgba(110, 31, 48, 0.06); }
     .tab-btn.is-active {
       color: #fffaf6;
       background: var(--wine);
@@ -437,215 +374,25 @@
       gap: 0.35rem;
     }
 
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(195, 154, 93, 0.32);
-      background: rgba(255, 252, 248, 0.8);
-      color: var(--wine);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      background: #fff;
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .icon-btn.is-playing {
-      background: var(--wine);
-      color: #fffaf6;
-      border-color: var(--wine);
-    }
-
-    /* Stationery Sheet */
-    .stationery {
-      position: relative;
-      background:
-        radial-gradient(ellipse at top right, rgba(242, 222, 218, 0.35), transparent 55%),
-        radial-gradient(ellipse at bottom left, rgba(235, 214, 185, 0.25), transparent 55%),
-        linear-gradient(180deg, #fffdfb 0%, #fbf5ee 100%);
-      border-radius: 14px;
-      padding: clamp(2.1rem, 6vw, 4.2rem) clamp(1.45rem, 6vw, 4rem);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(195, 154, 93, 0.36);
-      overflow: hidden;
-    }
-
-    /* Inner double-line frame */
-    .stationery::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(195, 154, 93, 0.38);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .corner-sprig {
-      position: absolute;
-      width: 92px;
-      height: 92px;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-
-    .corner-sprig.tl { top: 8px; left: 8px; }
-    .corner-sprig.tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .corner-sprig.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .corner-sprig.br { bottom: 8px; right: 8px; transform: scale(-1); }
-
-    .panel {
-      position: relative;
-      z-index: 1;
-      display: none;
-      animation: panelFade 0.55s ease forwards;
-    }
-
-    .panel.is-active {
-      display: block;
-    }
-
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .letter-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .letter-date {
-      font-size: 0.78rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 0.55rem;
-    }
-
-    .letter-title {
-      font-family: var(--script);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(2.1rem, 5.5vw, 3.15rem);
-      color: var(--wine);
-      line-height: 1.15;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      margin: 1.15rem auto 0;
-      max-width: 240px;
-      color: var(--gold);
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .letter-salutation {
-      font-style: italic;
-      font-size: 1.28rem;
-      color: var(--wine);
-      margin-bottom: 1.2rem;
-    }
-
-    .letter-body p {
-      font-size: clamp(1rem, 2.3vw, 1.12rem);
-      line-height: 1.92;
-      color: var(--ink);
-      margin-bottom: 1.25rem;
-      text-wrap: pretty;
-    }
-
-    .letter-body p:first-of-type::first-letter {
-      font-family: var(--serif);
-      font-size: 3.1em;
-      float: left;
-      line-height: 0.78;
-      padding-right: 0.14em;
-      padding-top: 0.06em;
-      color: var(--wine);
-    }
-
-    .signature-block {
-      margin-top: 2.2rem;
-      text-align: right;
-      padding-right: 0.4rem;
-    }
-
-    .signature-label {
-      font-style: italic;
-      color: var(--ink-muted);
-      font-size: 1rem;
-    }
-
-    .signature-name {
-      font-family: var(--script);
-      font-style: italic;
-      font-size: clamp(1.9rem, 5vw, 2.55rem);
-      color: var(--wine);
-      line-height: 1.2;
-      margin-top: 0.15rem;
-    }
-
-    .days-counter {
-      display: none;
-      margin-top: 1.8rem;
-      padding: 0.85rem 1.25rem;
-      background: var(--wine-soft);
-      border-radius: 10px;
-      border: 1px solid rgba(195, 154, 93, 0.25);
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--wine);
-    }
-
-    .days-counter.is-shown {
-      display: block;
-    }
-
-    .days-counter strong {
-      font-size: 1.15rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Refined music pill with subtle animated bars */
     .music-pill {
       height: 34px;
-      padding: 0 0.85rem;
+      padding: 0 0.82rem;
       border-radius: 999px;
-      border: 1px solid rgba(195, 154, 93, 0.42);
-      background: rgba(255, 252, 248, 0.88);
+      border: 1px solid rgba(195, 154, 93, 0.44);
+      background: rgba(255, 252, 248, 0.9);
       color: var(--wine);
       font-family: var(--serif);
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       white-space: nowrap;
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: all 0.25s ease;
     }
 
-    .music-pill:hover {
-      background: #fff;
-      border-color: var(--gold);
-    }
-
+    .music-pill:hover { background: #fff; border-color: var(--gold); }
     .music-pill.is-playing {
       background: var(--wine);
       color: #fffaf6;
@@ -668,38 +415,167 @@
       background: currentColor;
       border-radius: 2px;
       opacity: 0.85;
-      transition: height 0.2s ease;
     }
-
     .eq-bars i:nth-child(2) { height: 8px; }
     .eq-bars i:nth-child(3) { height: 5px; }
+    .music-pill.is-playing .eq-bars i { animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .music-pill.is-playing .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+    .music-pill.is-playing .eq-bars i:nth-child(3) { animation-delay: 0.42s; }
+    @keyframes eqPulse { from { height: 3px; } to { height: 11px; } }
 
-    .music-pill.is-playing .eq-bars i {
-      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    .icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(195, 154, 93, 0.34);
+      background: rgba(255, 252, 248, 0.85);
+      color: var(--wine);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { background: #fff; border-color: var(--gold); transform: translateY(-1px); }
+
+    /* ================= STATIONERY SHEET ================= */
+    .stationery {
+      position: relative;
+      background:
+        radial-gradient(ellipse at top right, rgba(242, 222, 218, 0.35), transparent 55%),
+        radial-gradient(ellipse at bottom left, rgba(235, 214, 185, 0.25), transparent 55%),
+        linear-gradient(180deg, #fffdfb 0%, #fbf5ee 100%);
+      border-radius: 14px;
+      padding: clamp(2rem, 5.5vw, 3.8rem) clamp(1.3rem, 5.5vw, 3.6rem);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(195, 154, 93, 0.36);
+      overflow: hidden;
     }
 
-    .music-pill.is-playing .eq-bars i:nth-child(2) {
-      animation-delay: 0.2s;
+    .stationery::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(195, 154, 93, 0.36);
+      border-radius: 8px;
+      pointer-events: none;
     }
 
-    .music-pill.is-playing .eq-bars i:nth-child(3) {
-      animation-delay: 0.42s;
+    .corner-sprig {
+      position: absolute;
+      width: 84px; height: 84px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .corner-sprig.tl { top: 8px; left: 8px; }
+    .corner-sprig.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-sprig.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-sprig.br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    .panel {
+      position: relative;
+      z-index: 1;
+      display: none;
+      animation: panelFade 0.5s ease forwards;
+    }
+    .panel.is-active { display: block; }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes eqPulse {
-      from { height: 3px; }
-      to { height: 11px; }
+    .letter-header { text-align: center; margin-bottom: 1.8rem; }
+
+    .letter-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
     }
 
-    /* Heirloom Christmas dedication note */
+    .letter-title {
+      font-family: var(--script);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.05rem, 5.5vw, 3.05rem);
+      color: var(--wine);
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin: -0.9rem auto 1.6rem;
+      max-width: 480px;
+      line-height: 1.55;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 1rem auto 0;
+      max-width: 220px;
+      color: var(--gold);
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ================= TAB 1: CARTA ================= */
+    .letter-salutation {
+      font-style: italic;
+      font-size: 1.24rem;
+      color: var(--wine);
+      margin-bottom: 1.1rem;
+    }
+
+    .letter-body p {
+      font-size: clamp(1rem, 2.3vw, 1.1rem);
+      line-height: 1.88;
+      color: var(--ink);
+      margin-bottom: 1.15rem;
+      text-wrap: pretty;
+    }
+
+    .letter-body p:first-of-type::first-letter {
+      font-family: var(--serif);
+      font-size: 2.9em;
+      float: left;
+      line-height: 0.78;
+      padding-right: 0.14em;
+      padding-top: 0.06em;
+      color: var(--wine);
+    }
+
+    .signature-block {
+      margin-top: 1.85rem;
+      text-align: right;
+      padding-right: 0.3rem;
+    }
+    .signature-label { font-style: italic; color: var(--ink-muted); font-size: 0.98rem; }
+    .signature-name {
+      font-family: var(--script);
+      font-style: italic;
+      font-size: clamp(1.7rem, 4.4vw, 2.2rem);
+      color: var(--wine);
+      line-height: 1.2;
+      margin-top: 0.15rem;
+    }
+
     .christmas-note {
       position: relative;
-      margin: 2.15rem auto 0;
+      margin: 2rem auto 0;
       max-width: 560px;
-      padding: 1.55rem 1.65rem 1.45rem;
+      padding: 1.45rem 1.5rem 1.35rem;
       border-radius: 12px;
-      background:
-        radial-gradient(ellipse at top center, rgba(255, 250, 238, 0.95), rgba(247, 234, 224, 0.88));
+      background: radial-gradient(ellipse at top center, rgba(255, 250, 238, 0.96), rgba(247, 234, 224, 0.9));
       border: 1px solid rgba(195, 154, 93, 0.58);
       box-shadow:
         0 12px 28px rgba(96, 42, 40, 0.08),
@@ -711,147 +587,147 @@
     .christmas-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: #a67c3c;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .christmas-note p {
       font-style: italic;
-      font-size: clamp(0.98rem, 2.2vw, 1.07rem);
-      line-height: 1.82;
+      font-size: clamp(0.96rem, 2.2vw, 1.06rem);
+      line-height: 1.8;
       color: var(--wine-dark);
       text-wrap: pretty;
     }
 
-    /* Warm interactive response button */
     .love-action-wrap {
-      margin-top: 2.15rem;
+      margin-top: 1.9rem;
       text-align: center;
     }
 
-    .love-btn {
+    .primary-btn {
       font-family: var(--serif);
       font-size: 0.95rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #fffaf6;
       background: linear-gradient(135deg, #7d2538 0%, #5e1827 100%);
-      border: 1px solid rgba(195, 154, 93, 0.45);
+      border: 1px solid rgba(195, 154, 93, 0.48);
       border-radius: 999px;
-      padding: 0.78rem 1.85rem;
+      padding: 0.74rem 1.75rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: center;
+      gap: 0.5rem;
       box-shadow: 0 10px 24px rgba(110, 31, 48, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
+    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(110, 31, 48, 0.3); }
+    .primary-btn:active { transform: translateY(0); }
 
-    .love-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(110, 31, 48, 0.3);
+    .soft-outline-btn {
+      font-family: var(--serif);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      color: var(--wine);
+      background: rgba(255, 252, 248, 0.9);
+      border: 1px solid rgba(110, 31, 48, 0.32);
+      border-radius: 999px;
+      padding: 0.56rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
     }
-
-    .love-btn:active {
-      transform: translateY(0);
-    }
+    .soft-outline-btn:hover { background: var(--wine-soft); border-color: var(--wine); }
 
     .secret-whisper {
-      margin-top: 1rem;
+      margin-top: 0.95rem;
       font-style: italic;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--wine);
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
       min-height: 1.5em;
     }
+    .secret-whisper.is-shown { opacity: 1; transform: translateY(0); }
 
-    .secret-whisper.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= POEM PANEL ================= */
-    .poem-wrap {
+    .next-tab-hint {
+      margin-top: 1.25rem;
       text-align: center;
-      max-width: 520px;
-      margin: 0 auto;
     }
 
-    .poem-stanza {
-      margin: 1.65rem 0;
+    /* ================= TAB 2: COSITAS (TAP-TO-REVEAL + FLIP CARDS) ================= */
+    .reveal-box {
+      max-width: 540px;
+      margin: 0 auto 2.1rem;
+      text-align: center;
+    }
+
+    .reveal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .reveal-line {
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      background: rgba(255, 252, 248, 0.9);
+      border: 1px solid rgba(195, 154, 93, 0.34);
       font-style: italic;
-      font-size: clamp(1.04rem, 2.5vw, 1.2rem);
-      line-height: 1.95;
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      line-height: 1.6;
       color: var(--ink);
+      box-shadow: 0 4px 14px rgba(74, 28, 38, 0.05);
+      animation: linePop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .poem-stanza .verse {
-      display: block;
-      transition: opacity 0.85s ease, transform 0.85s ease;
+    @keyframes linePop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .poem-wrap.is-animating .verse {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    .poem-wrap.is-animating .verse.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .soft-link-btn {
-      font-family: var(--serif);
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
+    .progress-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rose);
-      background: transparent;
-      border: 1px solid rgba(184, 107, 119, 0.38);
-      border-radius: 999px;
-      padding: 0.48rem 1.15rem;
-      cursor: pointer;
-      margin-top: 0.75rem;
-      transition: all 0.25s ease;
+      margin-bottom: 0.75rem;
     }
 
-    .soft-link-btn:hover {
+    .sub-heading {
+      text-align: center;
+      font-family: var(--script);
+      font-style: italic;
+      font-size: 1.8rem;
       color: var(--wine);
-      border-color: var(--wine);
-      background: var(--wine-soft);
+      font-weight: 400;
+      margin-bottom: 0.3rem;
     }
 
-    /* ================= REASONS FLIP CARDS ================= */
-    .reasons-intro {
+    .mini-cue {
       text-align: center;
       font-style: italic;
+      font-size: 0.9rem;
       color: var(--ink-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.1rem;
     }
 
     .reasons-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 0.9rem;
     }
-
-    @media (min-width: 520px) {
-      .reasons-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 700px) {
-      .reasons-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    @media (min-width: 520px) { .reasons-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .flip-card {
       perspective: 900px;
-      height: 168px;
+      height: 136px;
       cursor: pointer;
       background: transparent;
       border: none;
@@ -862,49 +738,33 @@
 
     .flip-inner {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
 
-    .flip-card.is-flipped .flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front,
-    .flip-back {
+    .flip-front, .flip-back {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 12px;
-      padding: 1.1rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.35rem;
       box-shadow: var(--shadow-card);
     }
 
     .flip-front {
       background: linear-gradient(155deg, #fffdf9 0%, #f5e9e1 100%);
-      border: 1px solid rgba(195, 154, 93, 0.4);
+      border: 1px solid rgba(195, 154, 93, 0.42);
     }
-
-    .flip-numeral {
-      font-size: 1.65rem;
-      color: var(--wine);
-      letter-spacing: 0.08em;
-    }
-
-    .flip-cue {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--rose);
-    }
+    .flip-numeral { font-size: 1.55rem; color: var(--wine); letter-spacing: 0.08em; }
+    .flip-cue { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); }
 
     .flip-back {
       background: linear-gradient(145deg, #742133 0%, #541422 100%);
@@ -912,23 +772,241 @@
       border: 1px solid rgba(195, 154, 93, 0.5);
       transform: rotateY(180deg);
     }
+    .flip-back p { font-style: italic; font-size: 0.93rem; line-height: 1.48; }
 
-    .flip-back p {
+    /* ================= TAB 3: RASCA Y GANA ================= */
+    .scratch-status {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: var(--wine-soft);
+      border: 1px solid rgba(195, 154, 93, 0.34);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wine);
+    }
+
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 520px) { .scratch-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .scratch-card {
+      position: relative;
+      height: 148px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffdf9 0%, #f8ede4 100%);
+      border: 1px solid rgba(195, 154, 93, 0.55);
+      box-shadow: var(--shadow-card);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-prize {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem 1.1rem;
+      gap: 0.25rem;
+    }
+
+    .scratch-prize .prize-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a67c3c;
+    }
+
+    .scratch-prize h3 {
+      font-family: var(--script);
       font-style: italic;
-      font-size: 0.94rem;
-      line-height: 1.48;
+      font-weight: 400;
+      font-size: 1.65rem;
+      color: var(--wine);
+      line-height: 1.15;
+    }
+
+    .scratch-prize p {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+
+    .scratch-card.is-revealed .scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-card.is-revealed {
+      border-color: var(--wine);
+      box-shadow: 0 10px 26px rgba(110, 31, 48, 0.14);
+    }
+
+    .scratch-actions {
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    /* ================= TAB 4: JUGUEMOS ================= */
+    .game-section {
+      max-width: 560px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .quiz-card {
+      background: rgba(255, 252, 248, 0.9);
+      border: 1px solid rgba(195, 154, 93, 0.42);
+      border-radius: 14px;
+      padding: 1.45rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-step-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question {
+      font-size: clamp(1.12rem, 2.8vw, 1.28rem);
+      color: var(--wine);
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 500px) { .quiz-options { grid-template-columns: repeat(3, 1fr); } }
+
+    .quiz-opt-btn {
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: linear-gradient(160deg, #fffdfb 0%, #f7ece4 100%);
+      border: 1px solid rgba(195, 154, 93, 0.48);
+      border-radius: 12px;
+      padding: 0.85rem 0.65rem;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quiz-opt-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--wine);
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(110, 31, 48, 0.12);
+    }
+    .quiz-opt-btn span.emo {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .quiz-result-box {
+      padding: 0.5rem 0.25rem;
+    }
+    .quiz-result-box h3 {
+      font-family: var(--script);
+      font-style: italic;
+      font-size: 1.9rem;
+      color: var(--wine);
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+    }
+    .plan-summary {
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--wine-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 0.75rem 0 1.05rem;
+      line-height: 1.6;
+      border: 1px solid rgba(195, 154, 93, 0.3);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    /* Playful runaway button box */
+    .playful-card {
+      position: relative;
+      background: radial-gradient(ellipse at top, rgba(255, 250, 238, 0.95), rgba(245, 231, 224, 0.92));
+      border: 1px solid rgba(195, 154, 93, 0.55);
+      border-radius: 14px;
+      padding: 1.65rem 1.25rem 1.55rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .playful-arena {
+      position: relative;
+      min-height: 108px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    #btn-maybe {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    .playful-reply {
+      margin-top: 0.85rem;
+      font-style: italic;
+      color: var(--wine);
+      font-size: 0.98rem;
+      min-height: 1.4em;
     }
 
     /* Footer */
     .footer-note {
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       text-align: center;
       font-size: 0.78rem;
       color: var(--ink-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.9rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
     }
 
@@ -942,29 +1020,17 @@
       cursor: pointer;
       padding: 0;
     }
+    .subtle-edit-link:hover { color: var(--wine); border-bottom-color: var(--wine); }
 
-    .subtle-edit-link:hover {
-      color: var(--wine);
-      border-bottom-color: var(--wine);
-    }
-
-    /* Burst hearts/sparks */
     .burst-particle {
       position: fixed;
       pointer-events: none;
-      z-index: 50;
+      z-index: 60;
       animation: burstFly 1.15s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
     }
-
     @keyframes burstFly {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.6) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
-      }
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
     }
 
     /* ================= CUSTOMIZE MODAL ================= */
@@ -980,10 +1046,7 @@
       justify-content: center;
       padding: 1rem;
     }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
+    .modal-backdrop.is-open { display: flex; }
 
     .modal {
       width: min(560px, 100%);
@@ -992,7 +1055,7 @@
       background: #fcf7f2;
       border: 1px solid rgba(195, 154, 93, 0.48);
       border-radius: 16px;
-      padding: 1.65rem 1.5rem;
+      padding: 1.55rem 1.45rem;
       box-shadow: 0 30px 70px rgba(42, 18, 24, 0.28);
     }
 
@@ -1001,10 +1064,9 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid rgba(195, 154, 93, 0.25);
     }
-
     .modal-head h2 {
       font-family: var(--script);
       font-style: italic;
@@ -1013,140 +1075,103 @@
       font-weight: 400;
     }
 
-    .field {
-      margin-bottom: 0.9rem;
-    }
-
+    .field { margin-bottom: 0.85rem; }
     .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.28rem;
     }
-
-    .field input,
-    .field textarea {
+    .field input, .field textarea {
       width: 100%;
       font-family: var(--serif);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink);
       background: #fffdfb;
       border: 1px solid rgba(195, 154, 93, 0.42);
       border-radius: 8px;
-      padding: 0.6rem 0.75rem;
+      padding: 0.56rem 0.72rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .field input:focus,
-    .field textarea:focus {
+    .field input:focus, .field textarea:focus {
       border-color: var(--wine);
       box-shadow: 0 0 0 3px rgba(110, 31, 48, 0.1);
     }
+    .field textarea { min-height: 96px; line-height: 1.48; resize: vertical; }
 
-    .field textarea {
-      min-height: 110px;
-      line-height: 1.5;
-      resize: vertical;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-
-    @media (min-width: 480px) {
-      .field-row { grid-template-columns: 1fr 1fr; }
-    }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+    @media (min-width: 480px) { .field-row { grid-template-columns: 1fr 1fr; } }
 
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 0.6rem;
-      margin-top: 1.25rem;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
     }
-
     .btn-secondary {
       font-family: var(--serif);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--wine);
       background: transparent;
       border: 1px solid rgba(110, 31, 48, 0.35);
       border-radius: 999px;
-      padding: 0.58rem 1.15rem;
+      padding: 0.55rem 1.1rem;
       cursor: pointer;
     }
-
     .btn-primary {
       font-family: var(--serif);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #fffaf6;
       background: var(--wine);
       border: 1px solid var(--wine);
       border-radius: 999px;
-      padding: 0.58rem 1.35rem;
+      padding: 0.55rem 1.3rem;
       cursor: pointer;
     }
-
     .btn-gold {
       font-family: var(--serif);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--wine-dark);
       background: linear-gradient(135deg, #e8d2a9 0%, #cfa96c 100%);
       border: 1px solid #b88e4e;
       border-radius: 999px;
-      padding: 0.58rem 1.2rem;
+      padding: 0.55rem 1.15rem;
       cursor: pointer;
     }
 
-    @media (max-width: 480px) {
-      .topbar {
-        justify-content: center;
-        border-radius: 18px;
-      }
-      .stationery::before {
-        inset: 8px;
-      }
-      .corner-sprig {
-        width: 66px;
-        height: 66px;
-      }
+    @media (max-width: 520px) {
+      .topbar { justify-content: center; border-radius: 18px; padding: 0.5rem 0.6rem; }
+      .tab-btn { font-size: 0.82rem; padding: 0.4rem 0.72rem; }
+      .stationery::before { inset: 8px; }
+      .corner-sprig { width: 62px; height: 62px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .petal, .wax-seal-btn::before, .intro-hint {
-        animation: none;
-      }
+      .petal, .wax-seal-btn::before, .intro-hint, .eq-bars i { animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Subtle falling rose petals -->
   <div id="petals-layer" aria-hidden="true"></div>
 
   <!-- ================= SCENE 1: ENVELOPE INTRO ================= -->
   <main id="intro-screen">
-    <p class="intro-kicker" id="intro-kicker">Una nota especial para ti</p>
-    <h1 class="intro-title">Tengo algo que decirte…</h1>
+    <p class="intro-kicker">Hice esto para ti</p>
+    <h1 class="intro-title">Oye, Lizeth…</h1>
 
     <div class="envelope-stage">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta de amor">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sorpresa de Navidad para Lizeth">
         <div class="env-letter-peek">
           <span>Para Lizeth</span>
-          <small>Ábreme despacio</small>
+          <small>Ábreme despacito</small>
         </div>
         <div class="env-pocket"></div>
         <div class="env-bottom"></div>
-        <div class="env-flap">
-          <div class="env-flap-shape"></div>
-        </div>
-
-        <!-- Ornate SVG crimson wax seal with gold rim & heart-rose emblem -->
-        <button class="wax-seal-btn" id="open-seal-btn" type="button" aria-label="Romper el sello y leer la carta">
+        <div class="env-flap"><div class="env-flap-shape"></div></div>
+        <button class="wax-seal-btn" id="open-seal-btn" type="button" aria-label="Romper el sello y abrir la carta">
           <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
             <defs>
               <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
@@ -1167,34 +1192,32 @@
               d="M50 6 C61 5 70 11 77 18 C85 24 94 34 93 46 C95 57 90 69 82 77 C75 86 64 93 52 93 C40 95 28 90 21 81 C12 74 6 62 7 50 C5 38 11 26 20 19 C28 11 39 7 50 6 Z"/>
             <circle cx="50" cy="50" r="32" fill="none" stroke="url(#goldRim)" stroke-width="1.4" opacity="0.82"/>
             <circle cx="50" cy="50" r="28.5" fill="none" stroke="#420d18" stroke-width="0.9" opacity="0.45"/>
-            <!-- Delicate embossed heart -->
             <path fill="#f1d5a3" opacity="0.92"
               d="M50 66 C48 64.5 34 54.5 34 44.5 C34 39.2 38.2 35.5 43 35.5 C46.2 35.5 48.7 37.2 50 39.6 C51.3 37.2 53.8 35.5 57 35.5 C61.8 35.5 66 39.2 66 44.5 C66 54.5 52 64.5 50 66 Z"/>
-            <path fill="none" stroke="#6a1b2a" stroke-width="0.7" opacity="0.5"
-              d="M50 63 C48.2 61.5 37 53 37 44.5 C37 40.8 39.8 38.2 43 38.2 C45.8 38.2 48.4 40 50 42.5 C51.6 40 54.2 38.2 57 38.2 C60.2 38.2 63 40.8 63 44.5 C63 53 51.8 61.5 50 63 Z"/>
           </svg>
         </button>
       </div>
     </div>
 
     <p class="intro-recipient">Para <strong id="display-intro-to">Lizeth</strong></p>
-    <p class="intro-hint">Toca el sello para abrir</p>
+    <p class="intro-hint">Toca el sello para abrir (sube un poquito el volumen)</p>
   </main>
 
-  <!-- ================= SCENE 2: KEEPSAKE LETTER ================= -->
-  <section id="main-view" aria-label="Carta de amor y poema">
+  <!-- ================= SCENE 2: INTERACTIVE EXPERIENCE ================= -->
+  <section id="main-view" aria-label="Detalle interactivo para Lizeth">
     <header class="topbar">
       <nav class="nav-tabs" aria-label="Secciones">
         <button class="tab-btn is-active" type="button" data-tab="letter">Carta</button>
-        <button class="tab-btn" type="button" data-tab="poem">Poema</button>
-        <button class="tab-btn" type="button" data-tab="reasons">6 Razones</button>
+        <button class="tab-btn" type="button" data-tab="notes">Cositas</button>
+        <button class="tab-btn" type="button" data-tab="scratch">Rasca</button>
+        <button class="tab-btn" type="button" data-tab="play">Juguemos</button>
       </nav>
       <div class="topbar-actions">
-        <button class="music-pill" id="music-btn" type="button" title="Balada romántica de piano y violín" aria-label="Reproducir o pausar balada de piano y violín">
+        <button class="music-pill" id="music-btn" type="button" aria-label="Reproducir o pausar música de piano y violín">
           <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span id="music-label">Piano y violín</span>
         </button>
-        <button class="icon-btn" id="replay-btn" type="button" title="Volver a ver el sobre" aria-label="Volver al sobre">
+        <button class="icon-btn" id="replay-btn" type="button" title="Volver al sobre" aria-label="Volver al sobre">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
             <path d="M3 3v5h5"/>
@@ -1204,30 +1227,6 @@
     </header>
 
     <article class="stationery">
-      <!-- Corner botanical sprigs (reused in 4 corners) -->
-      <svg class="corner-sprig tl" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M8 92 C8 50, 22 22, 92 8" fill="none" stroke="#c39a5d" stroke-width="0.9" opacity="0.55"/>
-        <path d="M16 56 C8 46, 12 36, 22 39 C24 47, 20 53, 16 56 Z" fill="#98a88c" opacity="0.65"/>
-        <path d="M36 27 C42 15, 53 13, 54 22 C49 28, 41 29, 36 27 Z" fill="#98a88c" opacity="0.6"/>
-        <path d="M27 39 C20 31, 24 21, 33 23 C35 30, 32 36, 27 39 Z" fill="#7c9072" opacity="0.5"/>
-        <circle cx="23" cy="23" r="8.5" fill="#b85a6a" opacity="0.88"/>
-        <circle cx="21" cy="21" r="5" fill="#d98b96" opacity="0.72"/>
-        <circle cx="24" cy="24" r="2.6" fill="#6e1f30" opacity="0.78"/>
-        <circle cx="38" cy="17" r="4.5" fill="#e5b1b5" opacity="0.85"/>
-        <circle cx="17" cy="39" r="4" fill="#e5b1b5" opacity="0.8"/>
-        <circle cx="51" cy="12" r="2" fill="#c39a5d" opacity="0.7"/>
-        <circle cx="12" cy="51" r="1.8" fill="#c39a5d" opacity="0.7"/>
-      </svg>
-      <svg class="corner-sprig tr" viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#sprig-sym"/>
-      </svg>
-      <svg class="corner-sprig bl" viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#sprig-sym"/>
-      </svg>
-      <svg class="corner-sprig br" viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#sprig-sym"/>
-      </svg>
-      <!-- Hidden symbol definition for crisp reuse -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="sprig-sym" viewBox="0 0 100 100">
           <path d="M8 92 C8 50, 22 22, 92 8" fill="none" stroke="#c39a5d" stroke-width="0.9" opacity="0.55"/>
@@ -1243,12 +1242,16 @@
           <circle cx="12" cy="51" r="1.8" fill="#c39a5d" opacity="0.7"/>
         </symbol>
       </svg>
+      <svg class="corner-sprig tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#sprig-sym"/></svg>
+      <svg class="corner-sprig tr" viewBox="0 0 100 100" aria-hidden="true"><use href="#sprig-sym"/></svg>
+      <svg class="corner-sprig bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#sprig-sym"/></svg>
+      <svg class="corner-sprig br" viewBox="0 0 100 100" aria-hidden="true"><use href="#sprig-sym"/></svg>
 
-      <!-- TAB 1: CARTA -->
+      <!-- ================= TAB 1: CARTA ================= -->
       <div class="panel is-active" id="panel-letter">
         <div class="letter-header">
-          <p class="letter-date" id="display-date">Nochebuena · 24 de diciembre</p>
-          <h2 class="letter-title" id="display-title">Eres mi lugar favorito</h2>
+          <p class="letter-date" id="display-date">24 de diciembre · Nochebuena</p>
+          <h2 class="letter-title" id="display-title">Algo que quería decirte</h2>
           <div class="divider" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#6e1f30">
               <path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.6 2.8 5 6.6 5c2.1 0 3.7 1.1 5.4 3 1.7-1.9 3.3-3 5.4-3 3.8 0 5.7 3.6 4.2 6.8C19.5 16.3 12 21 12 21z"/>
@@ -1256,13 +1259,12 @@
           </div>
         </div>
 
-        <p class="letter-salutation" id="display-salutation">Mi querida Lizeth,</p>
-
+        <p class="letter-salutation" id="display-salutation">Hola, Lizeth:</p>
         <div class="letter-body" id="display-letter-body"></div>
 
         <div class="signature-block">
-          <p class="signature-label">Con todo mi amor,</p>
-          <p class="signature-name" id="display-from">Siempre a tu lado</p>
+          <p class="signature-label">Con mucho cariño,</p>
+          <p class="signature-name" id="display-from">Alguien que se alegra de conocerte</p>
         </div>
 
         <aside class="christmas-note" aria-label="Mensaje de Navidad para Lizeth">
@@ -1278,58 +1280,101 @@
           <p id="display-christmas-note"></p>
         </aside>
 
-        <div class="days-counter" id="days-counter"></div>
-
         <div class="love-action-wrap">
-          <button class="love-btn" id="hug-btn" type="button">
-            <span>Guardar este instante</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.6 2.8 5 6.6 5c2.1 0 3.7 1.1 5.4 3 1.7-1.9 3.3-3 5.4-3 3.8 0 5.7 3.6 4.2 6.8C19.5 16.3 12 21 12 21z"/>
-            </svg>
+          <button class="primary-btn" id="smile-btn" type="button">
+            <span>Me sacaste una sonrisa</span>
+            <span aria-hidden="true">♥</span>
           </button>
           <p class="secret-whisper" id="secret-whisper"></p>
-        </div>
-      </div>
-
-      <!-- TAB 2: POEMA -->
-      <div class="panel" id="panel-poem">
-        <div class="poem-wrap" id="poem-wrap">
-          <div class="letter-header">
-            <p class="letter-date">Para leerlo despacio</p>
-            <h2 class="letter-title" id="display-poem-title">En el silencio de tus ojos</h2>
-            <div class="divider" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="#c39a5d">
-                <path d="M12 2l2.6 6.9L22 10l-5.6 4.4L18.1 22 12 17.9 5.9 22l1.7-7.6L2 10l7.4-1.1z"/>
-              </svg>
-            </div>
+          <div class="next-tab-hint">
+            <button class="soft-outline-btn" type="button" data-goto="notes">Seguir a las sorpresas →</button>
           </div>
-
-          <div id="display-poem-body"></div>
-
-          <button class="soft-link-btn" id="animate-poem-btn" type="button">
-            Ver aparecer verso a verso
-          </button>
         </div>
       </div>
 
-      <!-- TAB 3: 6 RAZONES -->
-      <div class="panel" id="panel-reasons">
+      <!-- ================= TAB 2: COSITAS ================= -->
+      <div class="panel" id="panel-notes">
         <div class="letter-header">
-          <p class="letter-date">Pequeñas verdades</p>
-          <h2 class="letter-title">Por qué te amo</h2>
+          <p class="letter-date">Sin exagerar, de verdad</p>
+          <h2 class="letter-title">Lo que voy notando de ti</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#c39a5d">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="reveal-box">
+          <span class="progress-pill" id="reveal-progress">1 de 6</span>
+          <div class="reveal-list" id="reveal-list"></div>
+          <button class="primary-btn" id="next-line-btn" type="button">Ver la siguiente</button>
+        </div>
+
+        <h3 class="sub-heading">Cuatro mini verdades</h3>
+        <p class="mini-cue">Toca cada tarjeta para voltearla</p>
+        <div class="reasons-grid" id="reasons-grid"></div>
+
+        <div class="next-tab-hint">
+          <button class="soft-outline-btn" type="button" data-goto="scratch">Ir a rasca y gana →</button>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: RASCA Y GANA ================= -->
+      <div class="panel" id="panel-scratch">
+        <div class="letter-header">
+          <p class="letter-date">Tus vales de Navidad</p>
+          <h2 class="letter-title">Rasca y descubre</h2>
           <div class="divider" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#6e1f30">
               <path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.6 2.8 5 6.6 5c2.1 0 3.7 1.1 5.4 3 1.7-1.9 3.3-3 5.4-3 3.8 0 5.7 3.6 4.2 6.8C19.5 16.3 12 21 12 21z"/>
             </svg>
           </div>
         </div>
-        <p class="reasons-intro">Toca cada tarjeta para descubrir lo que guardo para ti.</p>
-        <div class="reasons-grid" id="reasons-grid"></div>
+        <p class="section-subtitle">Pasa el dedo (o el mouse) sobre cada tarjeta dorada para revelar lo que tienes ganado conmigo.</p>
+
+        <div class="scratch-status">
+          <span class="status-badge" id="scratch-counter">0 de 4 descubiertos</span>
+        </div>
+
+        <div class="scratch-grid" id="scratch-grid"></div>
+
+        <div class="scratch-actions">
+          <button class="soft-outline-btn" id="reset-scratch-btn" type="button">Volver a tapar las tarjetas</button>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: JUGUEMOS ================= -->
+      <div class="panel" id="panel-play">
+        <div class="letter-header">
+          <p class="letter-date">Para reírnos un rato</p>
+          <h2 class="letter-title">Juguemos un poco</h2>
+          <div class="divider" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#c39a5d">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="game-section">
+          <div class="quiz-card" id="quiz-card"></div>
+        </div>
+
+        <div class="game-section" style="margin-bottom: 0.4rem;">
+          <div class="playful-card">
+            <p class="quiz-step-label">Pregunta oficial de Navidad</p>
+            <p class="quiz-question" id="playful-question">¿Aceptas celebrarlo con una sonrisa… y una salida pendiente?</p>
+            <div class="playful-arena" id="playful-arena">
+              <button class="primary-btn" id="btn-yes" type="button">Sí, obvio</button>
+              <button class="soft-outline-btn" id="btn-maybe" type="button">Déjame pensarlo…</button>
+            </div>
+            <p class="playful-reply" id="playful-reply"></p>
+          </div>
+        </div>
       </div>
     </article>
 
     <footer class="footer-note">
-      <span>Hecho con cariño solo para Lizeth</span>
+      <span>Hecho con mucho cariño para Lizeth</span>
       <span>•</span>
       <button class="subtle-edit-link" id="open-edit-btn" type="button">Personalizar</button>
     </footer>
@@ -1339,7 +1384,7 @@
   <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="modal-title">Personaliza tu carta</h2>
+        <h2 id="modal-title">Personaliza tu página</h2>
         <button class="icon-btn" id="close-edit-btn" type="button" aria-label="Cerrar">✕</button>
       </div>
 
@@ -1349,50 +1394,40 @@
           <input id="inp-to" type="text" placeholder="Ej. Lizeth" />
         </div>
         <div class="field">
-          <label for="inp-from">De (tu nombre)</label>
-          <input id="inp-from" type="text" placeholder="Ej. Siempre a tu lado" />
+          <label for="inp-from">Firma (tu nombre o frase)</label>
+          <input id="inp-from" type="text" placeholder="Ej. Tu nombre" />
         </div>
       </div>
 
       <div class="field-row">
         <div class="field">
           <label for="inp-date">Encabezado / Fecha</label>
-          <input id="inp-date" type="text" placeholder="Ej. Nochebuena · 24 de diciembre" />
+          <input id="inp-date" type="text" />
         </div>
         <div class="field">
-          <label for="inp-start">Inicio de su historia (opcional)</label>
-          <input id="inp-start" type="date" />
+          <label for="inp-title">Título de la carta</label>
+          <input id="inp-title" type="text" />
         </div>
       </div>
 
       <div class="field">
-        <label for="inp-title">Título de la carta</label>
-        <input id="inp-title" type="text" />
-      </div>
-
-      <div class="field">
-        <label for="inp-letter">Texto de la carta (separa párrafos con una línea en blanco)</label>
+        <label for="inp-letter">Carta (separa párrafos con una línea en blanco)</label>
         <textarea id="inp-letter"></textarea>
       </div>
 
       <div class="field">
-        <label for="inp-christmas">Frase especial de Navidad (al final)</label>
+        <label for="inp-christmas">Frase de Navidad (al final)</label>
         <textarea id="inp-christmas"></textarea>
       </div>
 
       <div class="field">
-        <label for="inp-poem-title">Título del poema</label>
-        <input id="inp-poem-title" type="text" />
-      </div>
-
-      <div class="field">
-        <label for="inp-poem">Poema (separa estrofas con una línea en blanco)</label>
-        <textarea id="inp-poem"></textarea>
+        <label for="inp-notes">Frases que se revelan (una por línea)</label>
+        <textarea id="inp-notes"></textarea>
       </div>
 
       <div class="modal-actions">
         <button class="btn-secondary" id="reset-btn" type="button">Restaurar</button>
-        <button class="btn-gold" id="download-html-btn" type="button">Descargar HTML listo</button>
+        <button class="btn-gold" id="download-html-btn" type="button">Descargar HTML</button>
         <button class="btn-primary" id="save-edit-btn" type="button">Guardar cambios</button>
       </div>
     </div>
@@ -1401,36 +1436,40 @@
   <script>
     const DEFAULT_DATA = {
       to: "Lizeth",
-      salutation: "Mi querida Lizeth,",
-      from: "Siempre a tu lado",
-      dateLabel: "Nochebuena · 24 de diciembre",
-      startDate: "",
-      title: "Eres mi lugar favorito",
+      salutation: "Hola, Lizeth:",
+      from: "Alguien que se alegra de conocerte",
+      dateLabel: "24 de diciembre · Nochebuena",
+      title: "Algo que quería decirte",
       letter: [
-        "Si pudiera detener el reloj en un solo momento, elegiría cualquiera en el que te tengo cerca y me sonríes sin darte cuenta. Hay personas que llegan a la vida como un suspiro bonito, y luego estás tú, Lizeth, que llegaste para darle calma a mis días y sentido a mis silencios.",
-        "Me encanta cómo haces que lo simple se vuelva inolvidable: una conversación larga, una mirada cómplice, la forma en la que te ríes cuando algo te emociona de verdad. A tu lado aprendí que querer bonito no es buscar la perfección, sino elegir cuidar cada detalle, todos los días.",
-        "Quiero que nunca olvides lo mucho que vales y la suerte inmensa que siento de caminar contigo. Gracias por tu ternura, por tu luz, por tu paciencia y por ser exactamente tú.",
-        "No sé qué nos traerán los próximos años, pero sí tengo una certeza muy clara en el pecho: quiero descubrirlos de tu mano, celebrando tus sueños como míos y recordándote siempre cuánto te amo."
+        "Sé que capaz no te esperabas algo así, pero de verdad quería hacerte un detalle distinto esta Navidad. Me tomé un ratito para armar esto porque, aunque todavía nos estamos conociendo, la verdad es que ya te has vuelto de mis partes favoritas del día.",
+        "Me gusta mucho cuando hablamos —incluso de cualquier tontería—, cómo me sacas una sonrisa sin esforzarte y esa energía tan bonita que tienes. No te voy a mentir: me caíste increíble desde el principio, y mientras más te voy conociendo, más ganas me dan de seguir compartiendo contigo.",
+        "Quería aprovechar hoy para decírtelo sin tantas vueltas: eres una chica súper linda, de esas que valen la pena de verdad. Me alegra un montón coincidir contigo, y ojalá este solo sea el comienzo de muchos momentos bonitos juntos.",
+        "No sabía muy bien cómo cerrar esto sin ponerme muy cursi… pero ya qué, contigo sí se vale un poquito."
       ].join("\n\n"),
-      christmasNote: "Feliz Navidad, mi Lizeth hermosa. Nunca dejes de creer en lo bonita que eres —por dentro y por fuera—, porque iluminas todo a tu paso. No tienes idea de lo orgullosa que estoy de ti y de todo lo que logras cada día. Pase lo que pase, hoy y siempre, estaré aquí para ti.",
-      poemTitle: "En el silencio de tus ojos",
-      poem: [
-        "No hace falta pedirle una estrella al cielo\nni escribir promesas sobre el viento frío,\nme basta con mirarte en el desvelo\ny saber que tu corazón late junto al mío.",
-        "Tienes la risa tibia de las mañanas claras,\nla paz que no se compra ni se puede inventar;\nsi el mundo se detiene cuando tú me hablas,\nno existe otro lugar donde quiera estar.",
-        "Eres el verso dulce que no supe escribir,\nla calma de mi pecho en medio de la prisa,\nla razón más bonita para sonreír\ny el motivo exacto que mi alma precisa.",
-        "Y si el tiempo nos cambia los pasos y la piel,\ny la noche nos pinta de plata el cabello,\nte prometo seguirte eligiendo otra vez,\nporque amarte, mi vida, es lo más bello."
-      ].join("\n\n"),
+      christmasNote: "Feliz Navidad, Lizeth. Ojalá hoy la pases súper bonito y te rías muchísimo. No quiero que nunca se te olvide lo bonita que eres —por dentro y por fuera—, lo orgullosa que estoy de ti por todo lo que haces y las ganas que le pones a tus cosas, y que pase lo que pase, siempre voy a estar aquí para ti.",
+      notes: [
+        "Nos estamos conociendo, sí, pero hablar contigo ya se siente demasiado fácil.",
+        "Tienes esa forma de ser que hace que el día se ponga un poco más bonito de la nada.",
+        "De verdad me admira lo enfocada y fuerte que eres, aunque a veces no lo digas.",
+        "No sé si te das cuenta, pero cada vez que sonríes cambias el ambiente entero.",
+        "Me encanta imaginar todos los planes chiquitos que todavía nos faltan hacer.",
+        "En resumen: gracias por aparecer en mi año, Lizeth. Qué bonito coincidir contigo."
+      ],
       reasons: [
-        "Tu sonrisa tiene el don de arreglarme incluso el día más difícil.",
-        "La paz inmensa que siento cuando te abrazo y todo lo demás se apaga.",
-        "Tu forma tan bonita de cuidar a quienes quieres, siempre con el corazón sincero.",
-        "Cómo nos entendemos con solo una mirada, sin necesidad de explicar nada.",
-        "Que contigo los planes pequeños se convierten en mis recuerdos favoritos.",
-        "Porque me inspiras a dar siempre lo mejor de mí, simplemente por estar en mi vida."
+        "Lo primero que me llamó la atención: tu buena vibra y lo genuina que eres.",
+        "Algo que ya quiero hacer contigo: una buena charla sin mirar el reloj.",
+        "Mi confesión pequeña: cuando veo un mensaje tuyo, ya me cambia el ánimo.",
+        "Un deseo para ti: que esta Navidad te regale tanta calma y alegría como tú transmites."
+      ],
+      vouchers: [
+        { tag: "Vale #1", title: "Café o postre", desc: "Cuando digas, yo invito y tú eliges el lugar." },
+        { tag: "Vale #2", title: "Paseo sin prisa", desc: "Buena música, conversa larga y cero apuro." },
+        { tag: "Vale #3", title: "Abrazo de Navidad", desc: "De esos bonitos que te recargan el día." },
+        { tag: "Vale #4", title: "Plan sorpresa", desc: "Tú solo elige el día; yo me encargo de todo." }
       ]
     };
 
-    const STORAGE_KEY = "carta_romantica_lizeth_v2";
+    const STORAGE_KEY = "carta_lizeth_v3";
     let state = loadState();
 
     function loadState() {
@@ -1442,12 +1481,10 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function escapeHTML(str) {
+    function esc(str) {
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -1455,83 +1492,401 @@
         .replace(/"/g, "&quot;");
     }
 
+    // ================= RENDER CORE CONTENT =================
+    let shownNotesCount = 1;
+
     function renderContent() {
       const recipient = state.to || "Lizeth";
       document.getElementById("display-intro-to").textContent = recipient;
       document.getElementById("display-date").textContent = state.dateLabel || "";
       document.getElementById("display-title").textContent = state.title || "";
-      document.getElementById("display-salutation").textContent =
-        recipient === "Lizeth" ? state.salutation : `Mi querida ${recipient},`;
+      document.getElementById("display-salutation").textContent = `Hola, ${recipient}:`;
       document.getElementById("display-from").textContent = state.from || "";
       document.getElementById("display-christmas-kicker").textContent = `Feliz Navidad, ${recipient}`;
       document.getElementById("display-christmas-note").textContent = state.christmasNote || DEFAULT_DATA.christmasNote;
 
-      const letterContainer = document.getElementById("display-letter-body");
-      const paragraphs = (state.letter || "")
+      const body = document.getElementById("display-letter-body");
+      body.innerHTML = (state.letter || "")
         .split(/\n\s*\n/)
         .map(p => p.trim())
-        .filter(Boolean);
-      letterContainer.innerHTML = paragraphs.map(p => `<p>${escapeHTML(p).replace(/\n/g, "<br/>")}</p>`).join("");
-
-      document.getElementById("display-poem-title").textContent = state.poemTitle || "";
-      const poemContainer = document.getElementById("display-poem-body");
-      const stanzas = (state.poem || "")
-        .split(/\n\s*\n/)
-        .map(s => s.trim())
-        .filter(Boolean);
-      poemContainer.innerHTML = stanzas
-        .map(st => {
-          const lines = st.split("\n").map(l => `<span class="verse">${escapeHTML(l.trim())}</span>`).join("");
-          return `<div class="poem-stanza">${lines}</div>`;
-        })
+        .filter(Boolean)
+        .map(p => `<p>${esc(p).replace(/\n/g, "<br/>")}</p>`)
         .join("");
 
-      // Reasons grid
-      const numerals = ["I", "II", "III", "IV", "V", "VI"];
+      renderNotes();
+      renderReasons();
+    }
+
+    function renderNotes() {
+      const list = state.notes && state.notes.length ? state.notes : DEFAULT_DATA.notes;
+      shownNotesCount = Math.min(Math.max(1, shownNotesCount), list.length);
+      document.getElementById("reveal-progress").textContent = `${shownNotesCount} de ${list.length}`;
+      const container = document.getElementById("reveal-list");
+      container.innerHTML = list.slice(0, shownNotesCount)
+        .map(line => `<div class="reveal-line">${esc(line)}</div>`)
+        .join("");
+      const btn = document.getElementById("next-line-btn");
+      if (shownNotesCount >= list.length) {
+        btn.textContent = "Volver a leer desde la primera";
+      } else {
+        btn.textContent = `Descubrir la siguiente (${list.length - shownNotesCount} más)`;
+      }
+    }
+
+    document.getElementById("next-line-btn").addEventListener("click", function () {
+      const list = state.notes && state.notes.length ? state.notes : DEFAULT_DATA.notes;
+      if (shownNotesCount >= list.length) {
+        shownNotesCount = 1;
+      } else {
+        shownNotesCount++;
+        if (shownNotesCount === list.length) triggerBurst(this);
+      }
+      renderNotes();
+    });
+
+    function renderReasons() {
+      const numerals = ["I", "II", "III", "IV"];
       const grid = document.getElementById("reasons-grid");
       grid.innerHTML = (state.reasons || DEFAULT_DATA.reasons).map((txt, idx) => `
-        <button class="flip-card" type="button" aria-label="Revelar razón ${idx + 1}">
+        <button class="flip-card" type="button" aria-label="Voltear tarjeta ${idx + 1}">
           <div class="flip-inner">
             <div class="flip-front">
               <span class="flip-numeral">${numerals[idx] || idx + 1}</span>
-              <span class="flip-cue">Toca para revelar</span>
+              <span class="flip-cue">Toca para voltear</span>
             </div>
             <div class="flip-back">
-              <p>${escapeHTML(txt)}</p>
+              <p>${esc(txt)}</p>
             </div>
           </div>
         </button>
       `).join("");
-
       grid.querySelectorAll(".flip-card").forEach(card => {
-        card.addEventListener("click", () => {
-          card.classList.toggle("is-flipped");
-        });
+        card.addEventListener("click", () => card.classList.toggle("is-flipped"));
       });
+    }
 
-      // Days counter (optional)
-      const counterEl = document.getElementById("days-counter");
-      if (state.startDate) {
-        const start = new Date(state.startDate + "T00:00:00");
-        const now = new Date();
-        const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-        if (!Number.isNaN(diffDays) && diffDays >= 0) {
-          counterEl.innerHTML = `Llevamos <strong>${diffDays.toLocaleString("es-ES")}</strong> ${diffDays === 1 ? "día" : "días"} escribiendo nuestra historia.`;
-          counterEl.classList.add("is-shown");
-        } else {
-          counterEl.classList.remove("is-shown");
-        }
+    // ================= SCRATCH-OFF FOIL CARDS (REAL CANVAS) =================
+    const revealedSet = new Set();
+
+    function updateScratchCounter() {
+      const total = (state.vouchers || DEFAULT_DATA.vouchers).length;
+      const badge = document.getElementById("scratch-counter");
+      if (revealedSet.size === total) {
+        badge.textContent = `¡${total} de ${total} descubiertos! Ya tienes excusa para salir`;
       } else {
-        counterEl.classList.remove("is-shown");
+        badge.textContent = `${revealedSet.size} de ${total} descubiertos`;
       }
     }
 
-    // Drifting SVG petals
+    function paintGoldFoil(canvas, label) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(220, Math.round(rect.width || 260));
+      const h = Math.max(120, Math.round(rect.height || 148));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Champagne gold metallic sheen
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#d9b982");
+      grad.addColorStop(0.32, "#f0dcaf");
+      grad.addColorStop(0.55, "#c89f5d");
+      grad.addColorStop(0.82, "#e8cfa0");
+      grad.addColorStop(1, "#b98e4c");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle diagonal shimmer texture
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      for (let i = -h; i < w + h; i += 18) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 7, 0);
+        ctx.lineTo(i - h * 0.5 + 7, h);
+        ctx.lineTo(i - h * 0.5, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Inner delicate dashed frame
+      ctx.strokeStyle = "rgba(110, 31, 48, 0.25)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+      ctx.setLineDash([]);
+
+      // Text cue
+      ctx.fillStyle = "#5c1b29";
+      ctx.font = "italic 22px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, w / 2, h / 2 - 10);
+
+      ctx.fillStyle = "rgba(92, 27, 41, 0.72)";
+      ctx.font = "11px Georgia, serif";
+      ctx.fillText("RASCA AQUÍ ✦", w / 2, h / 2 + 18);
+    }
+
+    function initScratchCards() {
+      revealedSet.clear();
+      const vouchers = state.vouchers || DEFAULT_DATA.vouchers;
+      const grid = document.getElementById("scratch-grid");
+      grid.innerHTML = vouchers.map((v, idx) => `
+        <div class="scratch-card" data-idx="${idx}">
+          <div class="scratch-prize">
+            <span class="prize-tag">${esc(v.tag)}</span>
+            <h3>${esc(v.title)}</h3>
+            <p>${esc(v.desc)}</p>
+          </div>
+          <canvas class="scratch-canvas" aria-label="Rasca para revelar ${esc(v.tag)}"></canvas>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".scratch-card").forEach((card, idx) => {
+        const canvas = card.querySelector("canvas");
+        paintGoldFoil(canvas, vouchers[idx].tag);
+
+        let scratching = false;
+        let lastX = null;
+        let lastY = null;
+        let moveCount = 0;
+
+        function scratchAt(clientX, clientY) {
+          if (revealedSet.has(idx)) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const ctx = canvas.getContext("2d");
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 38;
+          ctx.beginPath();
+          if (lastX !== null && lastY !== null) {
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+          } else {
+            ctx.arc(x, y, 20, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          lastX = x;
+          lastY = y;
+
+          moveCount++;
+          if (moveCount % 6 === 0) {
+            checkCleared();
+          }
+        }
+
+        function checkCleared() {
+          const ctx = canvas.getContext("2d");
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let transparent = 0;
+          let total = 0;
+          for (let i = 3; i < data.length; i += 64) {
+            total++;
+            if (data[i] < 120) transparent++;
+          }
+          if (total > 0 && transparent / total > 0.38) {
+            revealedSet.add(idx);
+            card.classList.add("is-revealed");
+            updateScratchCounter();
+            triggerBurst(card);
+          }
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          scratching = true;
+          lastX = null;
+          lastY = null;
+          canvas.setPointerCapture(e.pointerId);
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (!scratching) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+        const stopScratch = () => {
+          if (scratching) {
+            scratching = false;
+            lastX = null;
+            lastY = null;
+            checkCleared();
+          }
+        };
+        canvas.addEventListener("pointerup", stopScratch);
+        canvas.addEventListener("pointercancel", stopScratch);
+      });
+
+      updateScratchCounter();
+    }
+
+    document.getElementById("reset-scratch-btn").addEventListener("click", initScratchCards);
+
+    // ================= MINI-QUIZ DE PRÓXIMA SALIDA =================
+    const QUIZ_STEPS = [
+      {
+        q: "¿Qué nos provoca primero?",
+        opts: [
+          { emo: "☕", text: "Café y charla" },
+          { emo: "🌇", text: "Caminata tranquila" },
+          { emo: "🎬", text: "Película y snacks" }
+        ]
+      },
+      {
+        q: "Para el toque dulce…",
+        opts: [
+          { emo: "🍨", text: "Helado" },
+          { emo: "🍰", text: "Postre calentito" },
+          { emo: "🍫", text: "Sorpréndeme" }
+        ]
+      },
+      {
+        q: "¿Y el ambiente ideal?",
+        opts: [
+          { emo: "🎶", text: "Música bajita" },
+          { emo: "😂", text: "Risas sin parar" },
+          { emo: "✨", text: "Un poco de todo" }
+        ]
+      }
+    ];
+    let quizStep = 0;
+    let quizChoices = [];
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-card");
+      if (quizStep < QUIZ_STEPS.length) {
+        const s = QUIZ_STEPS[quizStep];
+        box.innerHTML = `
+          <p class="quiz-step-label">Arma nuestra salida · ${quizStep + 1} de ${QUIZ_STEPS.length}</p>
+          <p class="quiz-question">${esc(s.q)}</p>
+          <div class="quiz-options">
+            ${s.opts.map(o => `
+              <button class="quiz-opt-btn" type="button" data-val="${esc(o.text)}">
+                <span class="emo">${o.emo}</span>
+                ${esc(o.text)}
+              </button>
+            `).join("")}
+          </div>
+        `;
+        box.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            quizChoices.push(btn.dataset.val);
+            quizStep++;
+            if (quizStep === QUIZ_STEPS.length) triggerBurst(box);
+            renderQuiz();
+          });
+        });
+      } else {
+        const planText = `${quizChoices[0]} + ${quizChoices[1]} + ${quizChoices[2]}`;
+        const shareMsg = `Oye, ya entré a la página de Navidad ✨ Mi plan elegido fue: ${planText}. ¿Cuándo lo hacemos?`;
+        box.innerHTML = `
+          <div class="quiz-result-box">
+            <p class="quiz-step-label">¡Trato hecho!</p>
+            <h3>Nuestro próximo plan</h3>
+            <p class="plan-summary"><strong>${esc(planText)}</strong><br/><em>Suena demasiado bien como para dejarlo solo en la página.</em></p>
+            <div class="btn-row">
+              <button class="primary-btn" id="copy-plan-btn" type="button">Copiar plan para enviármelo</button>
+              <button class="soft-outline-btn" id="restart-quiz-btn" type="button">Volver a elegir</button>
+            </div>
+            <p class="secret-whisper" id="copy-feedback"></p>
+          </div>
+        `;
+        document.getElementById("copy-plan-btn").addEventListener("click", function () {
+          const fb = document.getElementById("copy-feedback");
+          const showOk = () => {
+            fb.textContent = "¡Copiado! Solo pégalo en nuestro chat.";
+            fb.classList.add("is-shown");
+            triggerBurst(this);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareMsg).then(showOk).catch(() => {
+              fb.textContent = shareMsg;
+              fb.classList.add("is-shown");
+            });
+          } else {
+            fb.textContent = shareMsg;
+            fb.classList.add("is-shown");
+          }
+        });
+        document.getElementById("restart-quiz-btn").addEventListener("click", () => {
+          quizStep = 0;
+          quizChoices = [];
+          renderQuiz();
+        });
+      }
+    }
+
+    // ================= PLAYFUL RUNAWAY BUTTON =================
+    const maybeBtn = document.getElementById("btn-maybe");
+    const yesBtn = document.getElementById("btn-yes");
+    const playfulReply = document.getElementById("playful-reply");
+    let maybeCount = 0;
+    const maybeLabels = [
+      "Oye, ¿segura?",
+      "Ese botón se puso tímido",
+      "Uy, casi me atrapas",
+      "Bueno… ¡pero con sonrisa!"
+    ];
+
+    maybeBtn.addEventListener("click", () => {
+      if (maybeCount < 3) {
+        const dx = (Math.random() - 0.5) * 140;
+        const dy = (Math.random() - 0.5) * 44;
+        maybeBtn.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`;
+        maybeBtn.textContent = maybeLabels[maybeCount];
+        playfulReply.textContent = maybeCount === 0
+          ? "Jajaja, sabía que ibas a intentar darle ahí."
+          : "Intenta con el otro botón, es mucho más bonito.";
+        maybeCount++;
+      } else {
+        maybeBtn.style.transform = "translate(0, 0)";
+        maybeBtn.textContent = maybeLabels[3];
+        playfulReply.textContent = "Okay, trato aceptado sin presión… pero la sonrisa no te la perdono hoy.";
+        triggerBurst(maybeBtn);
+      }
+    });
+
+    yesBtn.addEventListener("click", function () {
+      maybeBtn.style.transform = "translate(0, 0)";
+      playfulReply.textContent = "¡Sabía que ibas a decir que sí! Feliz Navidad, Lizeth — escríbeme y coordinamos el día.";
+      triggerBurst(this);
+      setTimeout(() => triggerBurst(document.getElementById("playful-question")), 260);
+    });
+
+    // ================= NAVIGATION TABS =================
+    function switchTab(target) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === target));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("is-active", p.id === "panel-" + target));
+      if (target === "scratch" && !document.getElementById("scratch-grid").children.length) {
+        initScratchCards();
+      } else if (target === "scratch") {
+        // Re-measure canvases if they were previously hidden (0px width)
+        document.querySelectorAll(".scratch-card").forEach((card, idx) => {
+          const canvas = card.querySelector("canvas");
+          if (canvas.width <= 260 && !revealedSet.has(idx)) {
+            paintGoldFoil(canvas, (state.vouchers || DEFAULT_DATA.vouchers)[idx].tag);
+          }
+        });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+    });
+
+    // ================= PETALS & BURST =================
     function spawnPetals() {
       const layer = document.getElementById("petals-layer");
       const colors = ["#e8b7be", "#d9929e", "#f0cfd2", "#c87a86"];
-      const count = 14;
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < 14; i++) {
         const wrap = document.createElement("div");
         wrap.className = "petal";
         const size = 12 + Math.random() * 14;
@@ -1540,13 +1895,11 @@
         wrap.style.animationDelay = (-Math.random() * 18) + "s";
         wrap.style.setProperty("--drift", ((Math.random() - 0.5) * 160).toFixed(0) + "px");
         wrap.style.setProperty("--spin", (200 + Math.random() * 280).toFixed(0) + "deg");
-        const c = colors[i % colors.length];
-        wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${c}" opacity="0.78" d="M12 2 C17 4, 21 9, 19 15 C17 20, 12 22, 12 22 C12 22, 6 19, 5 13 C4 7, 8 3, 12 2 Z"/></svg>`;
+        wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${colors[i % colors.length]}" opacity="0.78" d="M12 2 C17 4, 21 9, 19 15 C17 20, 12 22, 12 22 C12 22, 6 19, 5 13 C4 7, 8 3, 12 2 Z"/></svg>`;
         layer.appendChild(wrap);
       }
     }
 
-    // Burst effect on hug button
     function triggerBurst(originEl) {
       const rect = originEl.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
@@ -1571,7 +1924,26 @@
       }
     }
 
-    // Envelope opening flow
+    // Smile button
+    const whispers = [
+      "¡Objetivo cumplido! Ya valió la pena hacer toda la página.",
+      "Arriba tienes más pestañas: Cositas, Rasca y Juguemos.",
+      "Cuidado, que si me sigues sonriendo así me ilusiono más.",
+      "Feliz Navidad, Lizeth. De verdad me alegra conocerte."
+    ];
+    let whisperIdx = 0;
+    document.getElementById("smile-btn").addEventListener("click", function () {
+      triggerBurst(this);
+      const w = document.getElementById("secret-whisper");
+      w.classList.remove("is-shown");
+      setTimeout(() => {
+        w.textContent = whispers[whisperIdx % whispers.length];
+        whisperIdx++;
+        w.classList.add("is-shown");
+      }, 140);
+    });
+
+    // ================= ENVELOPE FLOW =================
     const introScreen = document.getElementById("intro-screen");
     const mainView = document.getElementById("main-view");
     const envelope = document.getElementById("envelope");
@@ -1584,15 +1956,13 @@
       if (!musicStartedByUser && !isPlaying) {
         try { startMusic(); } catch (e) {}
       }
-      setTimeout(() => {
-        introScreen.classList.add("is-leaving");
-      }, 880);
+      setTimeout(() => introScreen.classList.add("is-leaving"), 850);
       setTimeout(() => {
         introScreen.classList.add("is-hidden");
         mainView.classList.add("is-visible");
         requestAnimationFrame(() => mainView.classList.add("is-entered"));
         window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 1580);
+      }, 1520);
     }
 
     envelope.addEventListener("click", openEnvelope);
@@ -1601,13 +1971,8 @@
       openEnvelope();
     });
     envelope.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openEnvelope();
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
     });
-
-    // Replay envelope
     document.getElementById("replay-btn").addEventListener("click", () => {
       opened = false;
       mainView.classList.remove("is-entered");
@@ -1615,56 +1980,10 @@
         mainView.classList.remove("is-visible");
         envelope.classList.remove("is-open");
         introScreen.classList.remove("is-hidden", "is-leaving");
-      }, 450);
-    });
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
-        document.querySelectorAll(".panel").forEach(p => {
-          p.classList.toggle("is-active", p.id === "panel-" + target);
-        });
-      });
-    });
-
-    // Poem line-by-line animation
-    let poemTimerIds = [];
-    document.getElementById("animate-poem-btn").addEventListener("click", () => {
-      poemTimerIds.forEach(clearTimeout);
-      poemTimerIds = [];
-      const wrap = document.getElementById("poem-wrap");
-      const verses = wrap.querySelectorAll(".verse");
-      wrap.classList.add("is-animating");
-      verses.forEach(v => v.classList.remove("is-revealed"));
-      verses.forEach((v, idx) => {
-        const id = setTimeout(() => v.classList.add("is-revealed"), 180 + idx * 420);
-        poemTimerIds.push(id);
-      });
-    });
-
-    // Hug button whisper
-    const whispers = [
-      "Feliz Navidad, Lizeth. Gracias por existir y por dejarme quererte.",
-      "Estoy muy orgullosa de ti, mi niña bonita.",
-      "Si estás leyendo esto, ya tienes un abrazo enorme pendiente hoy.",
-      "Pase lo que pase, siempre estaré aquí para ti."
-    ];
-    let whisperIdx = 0;
-    document.getElementById("hug-btn").addEventListener("click", function () {
-      triggerBurst(this);
-      const w = document.getElementById("secret-whisper");
-      w.classList.remove("is-shown");
-      setTimeout(() => {
-        w.textContent = whispers[whisperIdx % whispers.length];
-        whisperIdx++;
-        w.classList.add("is-shown");
-      }, 160);
+      }, 420);
     });
 
     // ================= 90s ROMANTIC PIANO & VIOLIN BALLAD ENGINE =================
-    // Síntesis cálida estilo balada de los 90 en Fa mayor (sin archivos externos).
     let audioCtx = null;
     let masterGain = null;
     let reverbNode = null;
@@ -1682,12 +2001,10 @@
       C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33
     };
 
-    const BEAT = 60 / 64; // ~64 BPM, tempo lento y emotivo de balada 90s
+    const BEAT = 60 / 64;
     const BAR_DUR = BEAT * 4;
 
-    // Progresión clásica de balada de los 90 (Fmaj7 - C/E - Dm7 - Am/C - Bbmaj7 - F/A - Gm7 - C7)
     const BALLAD_BARS = [
-      // Parte A: Piano íntimo con colchón suave de cuerdas
       { arp: ["F2","C3","A3","C4","E4","C4","A3","C4"], pad: ["F3","A3","C4","E4"], mel: [["A4",0,2.5],["G4",2.5,1.4]], violin: false },
       { arp: ["E2","C3","G3","C4","E4","C4","G3","C4"], pad: ["E3","G3","C4","E4"], mel: [["G4",0,2.0],["F4",2.0,1.0],["E4",3.0,0.9]], violin: false },
       { arp: ["D2","A2","F3","A3","C4","A3","F3","A3"], pad: ["D3","F3","A3","C4"], mel: [["F4",0,2.2],["A4",2.2,1.6]], violin: false },
@@ -1697,7 +2014,6 @@
       { arp: ["G2","D3","Bb3","D4","F4","D4","Bb3","D4"], pad: ["G3","Bb3","D4","F4"], mel: [["Bb4",0,1.6],["A4",1.6,1.0],["G4",2.6,1.3]], violin: false },
       { arp: ["C2","G2","Bb2","E3","G3","E3","C3","G3"], pad: ["C3","E3","G3","Bb3"], mel: [["G4",0,1.2],["F4",1.2,0.8],["E4",2.0,1.9]], violin: false },
 
-      // Parte B: Entra el violín solista cantabile con vibrato sobre el piano
       { arp: ["F2","C3","A3","C4","F4","C4","A3","C4"], pad: ["F3","A3","C4","E4"], mel: [["C5",0,1.6],["D5",1.6,0.9],["E5",2.5,1.4]], violin: true },
       { arp: ["E2","C3","G3","C4","E4","C4","G3","C4"], pad: ["E3","G3","C4","E4"], mel: [["E5",0,1.4],["D5",1.4,0.8],["C5",2.2,1.7]], violin: true },
       { arp: ["D2","A2","F3","A3","D4","A3","F3","A3"], pad: ["D3","F3","A3","C4"], mel: [["F5",0,1.9],["E5",1.9,0.7],["D5",2.6,1.3]], violin: true },
@@ -1712,7 +2028,6 @@
       if (audioCtx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
-
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0001;
 
@@ -1722,7 +2037,6 @@
       compressor.attack.value = 0.02;
       compressor.release.value = 0.25;
 
-      // Reverberación cálida de sala de conciertos (estéreo 2.7s)
       const irLen = Math.floor(audioCtx.sampleRate * 2.7);
       const irBuf = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
@@ -1730,19 +2044,15 @@
         let lp = 0;
         for (let i = 0; i < irLen; i++) {
           const decay = Math.pow(1 - i / irLen, 2.35);
-          const white = Math.random() * 2 - 1;
-          lp = lp * 0.72 + white * 0.28; // cola aterciopelada, sin brillo metálico
+          lp = lp * 0.72 + (Math.random() * 2 - 1) * 0.28;
           data[i] = lp * decay;
         }
       }
       reverbNode = audioCtx.createConvolver();
       reverbNode.buffer = irBuf;
 
-      const dryGain = audioCtx.createGain();
-      dryGain.gain.value = 0.62;
-      const wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.44;
-
+      const dryGain = audioCtx.createGain(); dryGain.gain.value = 0.62;
+      const wetGain = audioCtx.createGain(); wetGain.gain.value = 0.44;
       masterGain.connect(dryGain);
       masterGain.connect(reverbNode);
       reverbNode.connect(wetGain);
@@ -1750,13 +2060,10 @@
       wetGain.connect(compressor);
       compressor.connect(audioCtx.destination);
 
-      // Ruido corto para el leve golpe de macillo del piano
       const nLen = Math.floor(audioCtx.sampleRate * 0.022);
       noiseBuffer = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
       const nd = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < nLen; i++) {
-        nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
-      }
+      for (let i = 0; i < nLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
     }
 
     function playPiano(freq, startTime, dur, velocity) {
@@ -1773,39 +2080,18 @@
       env.gain.exponentialRampToValueAtTime(peak * 0.36, startTime + 0.28);
       env.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.45);
 
-      const o1 = audioCtx.createOscillator();
-      o1.type = "triangle";
-      o1.frequency.setValueAtTime(freq, startTime);
+      const o1 = audioCtx.createOscillator(); o1.type = "triangle"; o1.frequency.setValueAtTime(freq, startTime);
+      const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.setValueAtTime(freq * 2, startTime); o2.detune.value = 1.6;
+      const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.28, startTime); g2.gain.exponentialRampToValueAtTime(0.02, startTime + dur * 0.7);
+      const o3 = audioCtx.createOscillator(); o3.type = "sine"; o3.frequency.setValueAtTime(freq * 3, startTime); o3.detune.value = -1.2;
+      const g3 = audioCtx.createGain(); g3.gain.setValueAtTime(0.09, startTime); g3.gain.exponentialRampToValueAtTime(0.005, startTime + dur * 0.4);
 
-      const o2 = audioCtx.createOscillator();
-      o2.type = "sine";
-      o2.frequency.setValueAtTime(freq * 2, startTime);
-      o2.detune.value = 1.6;
-      const g2 = audioCtx.createGain();
-      g2.gain.setValueAtTime(0.28, startTime);
-      g2.gain.exponentialRampToValueAtTime(0.02, startTime + dur * 0.7);
+      const hammer = audioCtx.createBufferSource(); hammer.buffer = noiseBuffer;
+      const hg = audioCtx.createGain(); hg.gain.setValueAtTime(0.022 * velocity, startTime);
+      hammer.connect(hg); hg.connect(filter);
 
-      const o3 = audioCtx.createOscillator();
-      o3.type = "sine";
-      o3.frequency.setValueAtTime(freq * 3, startTime);
-      o3.detune.value = -1.2;
-      const g3 = audioCtx.createGain();
-      g3.gain.setValueAtTime(0.09, startTime);
-      g3.gain.exponentialRampToValueAtTime(0.005, startTime + dur * 0.4);
-
-      // Golpe suave de macillo de fieltro
-      const hammer = audioCtx.createBufferSource();
-      hammer.buffer = noiseBuffer;
-      const hg = audioCtx.createGain();
-      hg.gain.setValueAtTime(0.022 * velocity, startTime);
-      hammer.connect(hg);
-      hg.connect(filter);
-
-      o1.connect(filter);
-      o2.connect(g2); g2.connect(filter);
-      o3.connect(g3); g3.connect(filter);
-      filter.connect(env);
-      env.connect(masterGain);
+      o1.connect(filter); o2.connect(g2); g2.connect(filter); o3.connect(g3); g3.connect(filter);
+      filter.connect(env); env.connect(masterGain);
 
       o1.start(startTime); o2.start(startTime); o3.start(startTime); hammer.start(startTime);
       const stopAt = startTime + dur + 0.55;
@@ -1826,21 +2112,14 @@
       padEnv.gain.setValueAtTime(0.048, startTime + Math.max(1.1, dur - 1.1));
       padEnv.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.6);
 
-      padFilter.connect(padEnv);
-      padEnv.connect(masterGain);
-
+      padFilter.connect(padEnv); padEnv.connect(masterGain);
       freqs.forEach(f => {
         [-5, 5].forEach(det => {
           const osc = audioCtx.createOscillator();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(f, startTime);
-          osc.detune.value = det;
-          const g = audioCtx.createGain();
-          g.gain.value = 1 / (freqs.length * 2.1);
-          osc.connect(g);
-          g.connect(padFilter);
-          osc.start(startTime);
-          osc.stop(startTime + dur + 0.65);
+          osc.type = "sawtooth"; osc.frequency.setValueAtTime(f, startTime); osc.detune.value = det;
+          const g = audioCtx.createGain(); g.gain.value = 1 / (freqs.length * 2.1);
+          osc.connect(g); g.connect(padFilter);
+          osc.start(startTime); osc.stop(startTime + dur + 0.65);
         });
       });
     }
@@ -1859,32 +2138,16 @@
       vEnv.gain.setValueAtTime(0.095, startTime + Math.max(0.28, dur - 0.32));
       vEnv.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.35);
 
-      const s1 = audioCtx.createOscillator();
-      s1.type = "sawtooth";
-      s1.frequency.setValueAtTime(freq, startTime);
-      s1.detune.value = -2.2;
+      const s1 = audioCtx.createOscillator(); s1.type = "sawtooth"; s1.frequency.setValueAtTime(freq, startTime); s1.detune.value = -2.2;
+      const s2 = audioCtx.createOscillator(); s2.type = "triangle"; s2.frequency.setValueAtTime(freq, startTime); s2.detune.value = 2.0;
 
-      const s2 = audioCtx.createOscillator();
-      s2.type = "triangle";
-      s2.frequency.setValueAtTime(freq, startTime);
-      s2.detune.value = 2.0;
-
-      // Vibrato expresivo con entrada suave, como un violín real
-      const lfo = audioCtx.createOscillator();
-      lfo.type = "sine";
-      lfo.frequency.value = 5.3;
+      const lfo = audioCtx.createOscillator(); lfo.type = "sine"; lfo.frequency.value = 5.3;
       const lfoDepth = audioCtx.createGain();
       lfoDepth.gain.setValueAtTime(0.001, startTime);
       lfoDepth.gain.linearRampToValueAtTime(freq * 0.0075, startTime + Math.min(0.45, dur * 0.55));
-      lfo.connect(lfoDepth);
-      lfoDepth.connect(s1.frequency);
-      lfoDepth.connect(s2.frequency);
+      lfo.connect(lfoDepth); lfoDepth.connect(s1.frequency); lfoDepth.connect(s2.frequency);
 
-      s1.connect(vFilter);
-      s2.connect(vFilter);
-      vFilter.connect(vEnv);
-      vEnv.connect(masterGain);
-
+      s1.connect(vFilter); s2.connect(vFilter); vFilter.connect(vEnv); vEnv.connect(masterGain);
       s1.start(startTime); s2.start(startTime); lfo.start(startTime);
       const stopAt = startTime + dur + 0.42;
       s1.stop(stopAt); s2.stop(stopAt); lfo.stop(stopAt);
@@ -1893,25 +2156,17 @@
     function scheduleBalladBar(barStartTime) {
       const bar = BALLAD_BARS[barIndex % BALLAD_BARS.length];
       barIndex++;
-
-      // Colchón suave de cuerdas en toda la balada
       playStringPad(bar.pad.map(k => NOTE[k]), barStartTime, BAR_DUR);
-
-      // Arpegio expresivo de piano en corcheas
       const step = BAR_DUR / bar.arp.length;
       bar.arp.forEach((nKey, i) => {
         const vel = i === 0 ? 0.92 : (i === 4 ? 0.72 : 0.48 + (i % 2 === 0 ? 0.08 : 0));
-        const dur = i === 0 ? BAR_DUR * 0.95 : BEAT * 1.9;
-        playPiano(NOTE[nKey], barStartTime + i * step, dur, vel);
+        playPiano(NOTE[nKey], barStartTime + i * step, i === 0 ? BAR_DUR * 0.95 : BEAT * 1.9, vel);
       });
-
-      // Melodía principal: piano dulce en parte A, violín solista cantabile en parte B
       bar.mel.forEach(([nKey, offsetBeat, lenBeats]) => {
         const t = barStartTime + offsetBeat * BEAT;
         const d = lenBeats * BEAT;
         if (bar.violin) {
           playViolinNote(NOTE[nKey], t, d);
-          // Doblado suave en piano una octava debajo/igual para calidez 90s
           playPiano(NOTE[nKey], t, d * 1.15, 0.34);
         } else {
           playPiano(NOTE[nKey], t, d * 1.25, 0.78);
@@ -1931,16 +2186,13 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
       isPlaying = true;
       updateMusicUI();
-
       const now = audioCtx.currentTime + 0.06;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
       masterGain.gain.linearRampToValueAtTime(0.72, now + 0.9);
-
       let nextBarTime = now;
       scheduleBalladBar(nextBarTime);
       nextBarTime += BAR_DUR;
-
       clearInterval(barTimer);
       barTimer = setInterval(() => {
         if (!isPlaying || !audioCtx) return;
@@ -1954,8 +2206,7 @@
 
     function stopMusic() {
       isPlaying = false;
-      clearInterval(barTimer);
-      barTimer = null;
+      clearInterval(barTimer); barTimer = null;
       updateMusicUI();
       if (audioCtx && masterGain) {
         const now = audioCtx.currentTime;
@@ -1967,86 +2218,61 @@
 
     document.getElementById("music-btn").addEventListener("click", () => {
       musicStartedByUser = true;
-      if (!isPlaying) {
-        startMusic();
-      } else {
-        stopMusic();
-      }
+      if (!isPlaying) startMusic(); else stopMusic();
     });
 
-    // Customize modal
+    // ================= CUSTOMIZE MODAL =================
     const modal = document.getElementById("edit-modal");
     function openModal() {
       document.getElementById("inp-to").value = state.to || "";
       document.getElementById("inp-from").value = state.from || "";
       document.getElementById("inp-date").value = state.dateLabel || "";
-      document.getElementById("inp-start").value = state.startDate || "";
       document.getElementById("inp-title").value = state.title || "";
       document.getElementById("inp-letter").value = state.letter || "";
       document.getElementById("inp-christmas").value = state.christmasNote || "";
-      document.getElementById("inp-poem-title").value = state.poemTitle || "";
-      document.getElementById("inp-poem").value = state.poem || "";
+      document.getElementById("inp-notes").value = (state.notes || DEFAULT_DATA.notes).join("\n");
       modal.classList.add("is-open");
     }
-
-    function closeModal() {
-      modal.classList.remove("is-open");
-    }
+    function closeModal() { modal.classList.remove("is-open"); }
 
     function applyModalInputs() {
       state.to = document.getElementById("inp-to").value.trim() || DEFAULT_DATA.to;
       state.from = document.getElementById("inp-from").value.trim() || DEFAULT_DATA.from;
       state.dateLabel = document.getElementById("inp-date").value.trim();
-      state.startDate = document.getElementById("inp-start").value;
       state.title = document.getElementById("inp-title").value.trim() || DEFAULT_DATA.title;
       state.letter = document.getElementById("inp-letter").value.trim() || DEFAULT_DATA.letter;
       state.christmasNote = document.getElementById("inp-christmas").value.trim() || DEFAULT_DATA.christmasNote;
-      state.poemTitle = document.getElementById("inp-poem-title").value.trim() || DEFAULT_DATA.poemTitle;
-      state.poem = document.getElementById("inp-poem").value.trim() || DEFAULT_DATA.poem;
+      const lines = document.getElementById("inp-notes").value.split("\n").map(s => s.trim()).filter(Boolean);
+      state.notes = lines.length ? lines : DEFAULT_DATA.notes;
       saveState();
       renderContent();
     }
 
     document.getElementById("open-edit-btn").addEventListener("click", openModal);
     document.getElementById("close-edit-btn").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.getElementById("save-edit-btn").addEventListener("click", () => {
-      applyModalInputs();
-      closeModal();
-    });
-
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.getElementById("save-edit-btn").addEventListener("click", () => { applyModalInputs(); closeModal(); });
     document.getElementById("reset-btn").addEventListener("click", () => {
       state = { ...DEFAULT_DATA };
       saveState();
       openModal();
       renderContent();
     });
-
-    // Export standalone personalized index.html
     document.getElementById("download-html-btn").addEventListener("click", () => {
       applyModalInputs();
       let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const serialized = JSON.stringify(state, null, 2);
-      html = html.replace(
-        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
-        `const DEFAULT_DATA = ${serialized};`
-      );
+      html = html.replace(/const DEFAULT_DATA = \{[\s\S]*?\n    \};/, `const DEFAULT_DATA = ${JSON.stringify(state, null, 2)};`);
       const blob = new Blob([html], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "carta-para-ti.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = "para-lizeth.html";
+      document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
     });
 
     // Boot
     renderContent();
+    renderQuiz();
     spawnPetals();
   </script>
 </body>
